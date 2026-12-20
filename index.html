@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0826" />
+  <title>መልካም ልደት </title>
+  <!-- Google Fonts: Refined Amharic & Luxury Editorial Pairings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+Ethiopic:wght@300;400;500;600;700;800&family=Noto+Serif+Ethiopic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* =====================================================================
+       1. BASE RESET & TYPOGRAPHY (Pure Modern CSS — No Tailwind)
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: "Noto Sans Ethiopic", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background-color: #260814;
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(255, 198, 92, 0.12), transparent 36%),
+        radial-gradient(circle at 82% 65%, rgba(236, 72, 153, 0.12), transparent 40%),
+        linear-gradient(180deg, #0b0722 0%, #241046 38%, #5b1d5e 72%, #8e3b5c 100%);
+      background-attachment: fixed;
+      color: #fdf9f3;
+      overflow-x: hidden;
+      transition: background-color 0.55s ease, color 0.45s ease;
+    }
+
+    body.portal-locked {
+      overflow: hidden;
+      height: 100dvh;
+    }
+
+    /* Champagne Pearl Light Mode Overrides */
+    body.theme-pearl {
+      background-color: #fcf7f1;
+      background-image: radial-gradient(circle at 18% 12%, #fffefa 0%, #faefe6 52%, #f2e2d5 100%);
+      color: #2c1721;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      min-height: 44px;
+    }
+
+    .serif {
+      font-family: "Cormorant Garamond", "Noto Serif Ethiopic", Georgia, serif;
+    }
+
+    .shimmer-gold {
+      background: linear-gradient(115deg, #d4a138 0%, #fff6d1 36%, #e6be5a 64%, #ffe6a3 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldFlow 6.5s linear infinite;
+    }
+
+    body.theme-pearl .shimmer-gold {
+      background: linear-gradient(115deg, #7c1d46 0%, #b87919 42%, #8d2452 72%, #c99228 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    @keyframes goldFlow {
+      to { background-position: 220% center; }
+    }
+
+    /* =====================================================================
+       2. GLOBAL SKY & CELEBRATION FIREWORKS CANVASES
+       ===================================================================== */
+    #sky-canvas,
+    #fx-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #sky-canvas { z-index: 0; }
+    #fx-canvas { z-index: 85; }
+
+    /* =====================================================================
+       3. CLOSED 3D CRYSTAL & ROSE-GOLD LUXURY GIFT BOX PORTAL
+       ===================================================================== */
+    .gift-portal {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: calc(2rem + env(safe-area-inset-top, 0px)) 1.25rem calc(2rem + env(safe-area-inset-bottom, 0px));
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255, 198, 92, 0.24), transparent 55%),
+        linear-gradient(180deg, #0b0722 0%, #241046 42%, #591c5d 78%, #9b445b 100%);
+      text-align: center;
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.95s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.theme-pearl .gift-portal {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(230, 190, 90, 0.22), transparent 55%),
+        radial-gradient(circle at 18% 12%, #fffefa 0%, #faefe6 52%, #f2e2d5 100%);
+    }
+
+    .gift-portal.dismissed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(1.05);
+    }
+
+    .closed-box-stage {
+      perspective: 1150px;
+      width: 210px;
+      height: 210px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.5rem;
+      cursor: pointer;
+    }
+
+    .closed-box-3d {
+      position: relative;
+      width: 136px;
+      height: 136px;
+      transform-style: preserve-3d;
+      transform: rotateX(-18deg) rotateY(-28deg);
+      animation: closedBoxPose 8.5s ease-in-out infinite;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes closedBoxPose {
+      0%, 100% { transform: translateY(0px) rotateX(-18deg) rotateY(-28deg); }
+      50%      { transform: translateY(-10px) rotateX(-15deg) rotateY(-12deg); }
+    }
+
+    .gift-portal.unfolding .closed-box-3d {
+      animation: none;
+      transform: translateY(14px) rotateX(-20deg) rotateY(18deg) scale(1.08);
+    }
+
+    .box-side {
+      position: absolute;
+      width: 136px;
+      height: 136px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 240, 184, 0.72);
+      background: linear-gradient(145deg, rgba(46, 18, 68, 0.96), rgba(22, 9, 38, 0.99));
+      box-shadow: inset 0 0 24px rgba(255, 240, 184, 0.16), 0 14px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    body.theme-pearl .box-side {
+      background: linear-gradient(145deg, #9d2454, #681337);
+    }
+
+    .box-side::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 22px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #b86f86, #ffd4e0 48%, #d4af37 82%, #8c6212);
+      box-shadow: 0 0 12px rgba(255, 158, 181, 0.45);
+    }
+
+    .bs-front  { transform: translateZ(68px); }
+    .bs-back   { transform: rotateY(180deg) translateZ(68px); }
+    .bs-right  { transform: rotateY(90deg) translateZ(68px); }
+    .bs-left   { transform: rotateY(-90deg) translateZ(68px); }
+    .bs-bottom { transform: rotateX(-90deg) translateZ(68px); }
+
+    .golden-seal-clasp {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff8d6, #e6be5a 58%, #8c6212);
+      border: 1.5px solid #fff5cc;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 16px rgba(255, 240, 184, 0.78);
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      color: #2b1804;
+      font-weight: 800;
+      z-index: 3;
+      transition: transform 0.5s ease, opacity 0.45s ease;
+    }
+
+    .gift-portal.unfolding .golden-seal-clasp {
+      transform: translate(-50%, -50%) scale(1.45);
+      opacity: 0;
+    }
+
+    .box-lid-assembly {
+      position: absolute;
+      width: 146px; height: 146px;
+      left: -5px; top: -5px;
+      transform-style: preserve-3d;
+      transform-origin: center -68px;
+      transform: rotateX(90deg) translateZ(72px);
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+    }
+
+    .gift-portal.unfolding .box-lid-assembly {
+      transform: rotateX(218deg) translateZ(96px) translateY(-18px);
+      opacity: 0.2;
+    }
+
+    .box-lid-cap {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 240, 184, 0.86);
+      background: linear-gradient(145deg, rgba(64, 24, 92, 0.98), rgba(32, 12, 54, 1));
+      box-shadow: 0 0 28px rgba(230, 190, 90, 0.34);
+      display: grid;
+      place-items: center;
+    }
+
+    body.theme-pearl .box-lid-cap {
+      background: linear-gradient(145deg, #be2d67, #7d1742);
+    }
+
+    .box-lid-cap::before,
+    .box-lid-cap::after {
+      content: "";
+      position: absolute;
+      background: linear-gradient(135deg, #ffd4e0, #e6be5a 52%, #8c6212);
+    }
+    .box-lid-cap::before { width: 24px; height: 100%; }
+    .box-lid-cap::after  { height: 24px; width: 100%; }
+
+    .satin-bow {
+      position: relative;
+      z-index: 2;
+      padding: 0.26rem 0.68rem;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 30%, #fffbe6, #e6be5a 65%, #8c6212);
+      box-shadow: 0 0 22px rgba(255, 240, 184, 0.85);
+      color: #261604;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    /* Buttons */
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 46px;
+      padding: 0.72rem 1.75rem;
+      border-radius: 999px;
+      background: linear-gradient(125deg, #fff5cc 0%, #e6be5a 48%, #b68623 100%);
+      color: #1c1205;
+      font-weight: 800;
+      font-size: 0.94rem;
+      box-shadow: 0 12px 32px rgba(230, 190, 90, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
+    }
+    .btn-gold:hover { transform: translateY(-2px) scale(1.025); box-shadow: 0 16px 40px rgba(230, 190, 90, 0.52); }
+    .btn-gold:active { transform: scale(0.97); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.62rem 1.3rem;
+      border-radius: 999px;
+      background: rgba(17, 11, 34, 0.64);
+      border: 1px solid rgba(230, 190, 90, 0.38);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #fdf9f3;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: border-color 0.24s ease, transform 0.24s ease, background-color 0.24s ease;
+    }
+    body.theme-pearl .btn-outline {
+      background: rgba(255, 251, 247, 0.88);
+      border-color: rgba(168, 114, 44, 0.32);
+      color: #2c1721;
+    }
+    .btn-outline:hover {
+      border-color: rgba(255, 240, 184, 0.78);
+      background: rgba(230, 190, 90, 0.14);
+      transform: translateY(-1px);
+    }
+
+    /* =====================================================================
+       4. STICKY HEADER & CHAPTER FLOW
+       ===================================================================== */
+    .top-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 40;
+      padding: calc(0.5rem + env(safe-area-inset-top, 0px)) 0.9rem 0.5rem;
+      background: rgba(15, 9, 34, 0.68);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid rgba(230, 190, 90, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    }
+    body.theme-pearl .top-header {
+      background: rgba(255, 251, 247, 0.86);
+      border-bottom-color: rgba(168, 114, 44, 0.26);
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 0.55rem; min-width: 0; }
+    .brand-gem {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #fff3c4, #e6be5a);
+      color: #1c1205; display: grid; place-items: center;
+      font-size: 0.95rem; flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(230, 190, 90, 0.34);
+    }
+    .brand-title {
+      font-family: "Cormorant Garamond", "Noto Serif Ethiopic", serif;
+      font-weight: 700; font-size: clamp(0.84rem, 2.4vw, 0.98rem);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .top-controls { display: flex; align-items: center; gap: 0.3rem; flex-shrink: 0; }
+    .top-btn {
+      min-width: 40px; min-height: 40px; padding: 0 0.62rem;
+      border-radius: 999px; border: 1px solid rgba(230, 190, 90, 0.32);
+      background: rgba(255, 255, 255, 0.055);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; font-weight: 700;
+      transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.2s ease;
+    }
+    body.theme-pearl .top-btn { border-color: rgba(168, 114, 44, 0.3); background: rgba(255, 255, 255, 0.58); }
+    .top-btn:hover { border-color: rgba(255, 240, 184, 0.75); background: rgba(230, 190, 90, 0.18); transform: translateY(-1px); }
+
+    main.sanctuary-flow {
+      position: relative;
+      z-index: 10;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: calc(4.8rem + env(safe-area-inset-top, 0px)) 0.9rem calc(11.6rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .chapter-sec {
+      min-height: 78dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.6rem 0;
+      scroll-margin-top: 72px;
+    }
+
+    .sec-head { text-align: center; max-width: 680px; margin-bottom: 1.75rem; }
+    .sec-pill {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.36rem 1.05rem; border-radius: 999px;
+      border: 1px solid rgba(230, 190, 90, 0.38);
+      background: rgba(17, 11, 34, 0.66);
+      color: #ffdd8a; font-size: 0.74rem; font-weight: 700;
+      letter-spacing: 0.05em; margin-bottom: 0.72rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+    body.theme-pearl .sec-pill {
+      background: rgba(255, 251, 247, 0.9);
+      border-color: rgba(168, 114, 44, 0.32);
+      color: #8c6212;
+    }
+
+    .sec-title {
+      font-family: "Cormorant Garamond", "Noto Serif Ethiopic", serif;
+      font-size: clamp(1.7rem, 4.4vw, 2.75rem);
+      font-weight: 700; line-height: 1.28; margin: 0 0 0.6rem;
+    }
+
+    .sec-sub {
+      margin: 0; color: rgba(250, 240, 226, 0.88);
+      font-size: clamp(0.95rem, 2vw, 1.05rem); line-height: 1.78;
+    }
+    body.theme-pearl .sec-sub { color: rgba(66, 36, 48, 0.84); }
+
+    .luxe-panel {
+      width: 100%;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 158, 181, 0.04) 50%, rgba(230, 190, 90, 0.05) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(230, 190, 90, 0.34);
+      border-radius: 28px;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.58), 0 8px 24px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 240, 184, 0.18);
+      padding: clamp(1.25rem, 4vw, 2.6rem);
+    }
+    body.theme-pearl .luxe-panel {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(253, 242, 234, 0.84) 100%);
+      border-color: rgba(168, 114, 44, 0.3);
+      box-shadow: 0 26px 62px rgba(126, 78, 56, 0.14), 0 8px 20px rgba(126, 78, 56, 0.08);
+    }
+
+    /* =====================================================================
+       5. CHAPTER 1: TWILIGHT SKY LANTERNS CINEMA
+       ===================================================================== */
+    .lantern-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(460px, 72dvh, 660px);
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 224, 156, 0.52);
+      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.7), 0 0 46px rgba(255, 168, 68, 0.18);
+      background: linear-gradient(180deg, #0b0829 0%, #24124e 36%, #681f62 66%, #c85263 86%, #f0915a 100%);
+      cursor: pointer;
+    }
+
+    #lantern-canvas {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .lantern-hud-top {
+      position: absolute;
+      top: 1rem; left: 1rem; right: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .lantern-title-badge {
+      font-family: "Cormorant Garamond", "Noto Serif Ethiopic", serif;
+      font-size: clamp(1.08rem, 2.8vw, 1.55rem);
+      font-style: italic;
+      font-weight: 700;
+      color: #fff6dc;
+      text-shadow: 0 2px 16px rgba(255, 168, 68, 0.68), 0 2px 8px rgba(0, 0, 0, 0.58);
+      pointer-events: auto;
+    }
+
+    .phase-pills {
+      display: flex;
+      gap: 0.32rem;
+      flex-wrap: wrap;
+      pointer-events: auto;
+    }
+
+    .phase-btn {
+      min-height: 36px;
+      padding: 0.3rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #fff3d6;
+      background: rgba(18, 10, 42, 0.62);
+      border: 1px solid rgba(255, 224, 156, 0.4);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: background-color 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
+    }
+
+    .phase-btn.active {
+      background: linear-gradient(125deg, #fff3c4, #f5b942);
+      color: #241304;
+      border-color: #fff8dc;
+      box-shadow: 0 0 18px rgba(255, 198, 92, 0.65);
+    }
+
+    .hero-lantern-cta {
+      position: absolute;
+      left: 50%;
+      bottom: 24%;
+      transform: translateX(-50%);
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      background: none;
+      border: none;
+      padding: 0;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .hero-lantern-cta.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 16px) scale(0.92);
+    }
+
+    .lantern-body-css {
+      position: relative;
+      width: 58px;
+      height: 72px;
+      border-radius: 26px 26px 14px 14px;
+      background: radial-gradient(circle at 50% 68%, #fffbe6 0%, #ffd36b 38%, #ff8c2b 76%, #b83a14 100%);
+      box-shadow: 0 0 28px rgba(255, 178, 66, 0.85), 0 0 60px rgba(255, 120, 32, 0.45);
+      transition: transform 0.35s ease, filter 0.35s ease;
+      animation: lanternFloatBtn 3.2s ease-in-out infinite alternate;
+    }
+
+    .lantern-body-css:hover,
+    .lantern-body-css.lit {
+      transform: scale(1.12);
+      filter: brightness(1.22);
+    }
+
+    @keyframes lanternFloatBtn {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-9px); }
+    }
+
+    .flame-css {
+      position: absolute;
+      left: 50%;
+      bottom: -6px;
+      width: 14px;
+      height: 20px;
+      transform: translateX(-50%);
+      border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+      background: #fff2b0;
+      box-shadow: 0 0 12px 5px #ffd36b;
+      animation: flick 0.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes flick {
+      0% { transform: translateX(-50%) scale(1, 0.92) rotate(-2deg); opacity: 0.92; }
+      100% { transform: translateX(-50%) scale(1.08, 1.08) rotate(2deg); opacity: 1; }
+    }
+
+    .hero-lantern-label {
+      padding: 0.28rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(18, 9, 40, 0.72);
+      border: 1px solid rgba(255, 224, 156, 0.58);
+      color: #fff5d6;
+      font-size: 0.82rem;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .sky-letter-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: rgba(12, 6, 30, 0.36);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      z-index: 8;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    .sky-letter-overlay.visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .parchment-card {
+      position: relative;
+      width: min(100%, 495px);
+      max-height: 82%;
+      overflow-y: auto;
+      padding: clamp(1.5rem, 4vw, 2.3rem);
+      border-radius: 20px;
+      background: linear-gradient(165deg, #fffdf7 0%, #f7ebd7 100%);
+      color: #2f1c18;
+      border: 2px solid rgba(230, 184, 86, 0.85);
+      box-shadow:
+        0 0 42px rgba(255, 208, 112, 0.55),
+        0 26px 64px rgba(0, 0, 0, 0.65),
+        inset 0 0 28px rgba(212, 160, 56, 0.14);
+      text-align: center;
+      transform: translateY(22px) scale(0.92);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sky-letter-overlay.visible .parchment-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .parchment-to {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #9e6b1d;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .parchment-title {
+      font-family: "Cormorant Garamond", "Noto Serif Ethiopic", serif;
+      font-style: italic;
+      font-size: clamp(1.6rem, 4vw, 2.15rem);
+      font-weight: 700;
+      color: #5c2419;
+      margin: 0 0 1rem;
+    }
+
+    .parchment-body {
+      font-size: clamp(0.94rem, 2.1vw, 1.04rem);
+      line-height: 1.92;
+      color: #3a231c;
+      margin: 0 0 1.25rem;
+      white-space: pre-line;
+    }
+
+    .parchment-sign {
+      font-family: "Cormorant Garamond", "Noto Serif Ethiopic", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #8c4a1d;
+      margin-bottom: 1rem;
+    }
+
+    .lantern-controls-bar {
+      width: 100%;
+      margin-top: 1.05rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    /* =====================================================================
+       6. CHAPTER 2: INTERACTIVE 3D WISH CAKE
+       ===================================================================== */
+    .cake-panel { max-width: 680px; text-align: center; }
+    .cake-stage {
+      position: relative; width: min(100%, 340px); height: 280px;
+      margin: 0.5rem auto 1.4rem;
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .cake-plate {
+      position: absolute; bottom: 8px; width: 300px; height: 34px; border-radius: 50%;
+      background: linear-gradient(180deg, #fff6d9, #d4af37 58%, #85600c);
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.45);
+    }
+    .tier {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      border-radius: 16px 16px 26px 26px / 14px 14px 18px 18px;
+      box-shadow: inset -14px 0 26px rgba(0, 0, 0, 0.24), inset 10px 0 20px rgba(255, 255, 255, 0.18);
+    }
+    .tier-1 {
+      bottom: 24px; width: 240px; height: 80px;
+      background: linear-gradient(90deg, #4b1536, #8f2d61 36%, #c85c91 64%, #5c1940);
+    }
+    .tier-1::before {
+      content: ""; position: absolute; top: -12px; left: 0; width: 100%; height: 24px;
+      border-radius: 50%; background: linear-gradient(180deg, #fff9ec, #f2d9a0);
+    }
+    .tier-2 {
+      bottom: 98px; width: 170px; height: 66px;
+      background: linear-gradient(90deg, #2f1a54, #5e379a 36%, #9463d8 64%, #3c1e68);
+    }
+    .tier-2::before {
+      content: ""; position: absolute; top: -11px; left: 0; width: 100%; height: 22px;
+      border-radius: 50%; background: linear-gradient(180deg, #fff5d1, #e6be5a);
+    }
+    .candles-row {
+      position: absolute; bottom: 162px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 18px; z-index: 4;
+    }
+    .candle-btn {
+      position: relative; width: 28px; height: 78px; padding: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    }
+    .candle-body {
+      width: 12px; height: 46px; border-radius: 5px 5px 2px 2px;
+      background: repeating-linear-gradient(-35deg, #fff8e2 0px 6px, #d4af37 6px 12px);
+      position: relative;
+    }
+    .candle-body::before {
+      content: ""; position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+      width: 2px; height: 7px; background: #2b1d12;
+    }
+    .flame {
+      width: 14px; height: 24px; margin-bottom: 4px;
+      border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%;
+      background: radial-gradient(circle at 50% 72%, #fff 10%, #ffe680 44%, #ff9924 78%, transparent 100%);
+      box-shadow: 0 0 18px rgba(255, 198, 70, 0.9), 0 0 36px rgba(255, 130, 30, 0.55);
+      animation: flameFlicker 0.24s ease-in-out infinite alternate;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .candle-btn.out .flame { opacity: 0; transform: scale(0.1); animation: none; }
+    @keyframes flameFlicker {
+      0% { transform: scale(1) rotate(-3deg); }
+      100% { transform: scale(1.06, 0.92) rotate(3deg); }
+    }
+    .smoke-puff {
+      position: absolute; top: -6px; left: 50%; width: 12px; height: 12px;
+      border-radius: 50%; background: rgba(235, 232, 245, 0.72); filter: blur(2px);
+      animation: smokeUp 1.5s ease-out forwards; pointer-events: none;
+    }
+    @keyframes smokeUp {
+      0% { transform: translate(-50%, 0) scale(0.6); opacity: 0.85; }
+      100% { transform: translate(-50%, -62px) scale(2.8); opacity: 0; }
+    }
+
+    /* =====================================================================
+       7. CHAPTER 3: 8-CARD 3D HOLOGRAPHIC FLIP POLAROID GALLERY
+       ===================================================================== */
+    .cards-grid-8 {
+      width: 100%; display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 1.35rem;
+    }
+    .flip-scene {
+      perspective: 1100px;
+      height: 356px;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-scene:hover {
+      transform: translateY(-5px) rotateX(2deg) rotateY(-2deg);
+    }
+    .flip-card {
+      position: relative; width: 100%; height: 100%;
+      transform-style: preserve-3d; transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer;
+    }
+    .flip-card.is-flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 20px; padding: 11px 11px 14px;
+      border: 1px solid rgba(230, 190, 90, 0.34);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 158, 181, 0.04) 50%, rgba(230, 190, 90, 0.045) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 240, 184, 0.16);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    body.theme-pearl .flip-face {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(253, 242, 234, 0.84) 100%);
+      border-color: rgba(168, 114, 44, 0.28);
+      box-shadow: 0 20px 44px rgba(126, 78, 56, 0.14);
+    }
+    .flip-art {
+      position: relative; width: 100%; height: 218px; border-radius: 14px;
+      overflow: hidden; display: grid; place-items: center; font-size: 3rem; margin-bottom: 0.72rem;
+    }
+    .flip-art img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 14px;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(155deg, #241046 0%, #5b1d5e 100%);
+      padding: 1.45rem;
+    }
+    .flip-back p { font-size: 0.95rem; line-height: 1.85; color: rgba(250, 240, 226, 0.9); margin: 0.55rem 0 1rem; }
+    body.theme-pearl .flip-back p { color: rgba(66, 36, 48, 0.88); }
+
+    /* =====================================================================
+       8. CHAPTER 4: WAX-SEALED ENVELOPE & TYPEWRITER LETTER
+       ===================================================================== */
+    .letter-stack { width: 100%; max-width: 660px; display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
+    .seal-envelope { position: relative; width: min(100%, 410px); height: 244px; perspective: 1100px; cursor: pointer; transition: transform 0.35s ease; }
+    .seal-envelope:hover { transform: translateY(-4px) scale(1.015); }
+    .env-base {
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: 18px;
+      background: linear-gradient(155deg, #2d163f, #150a24);
+      border: 1.5px solid rgba(255, 240, 184, 0.65);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.62);
+    }
+    body.theme-pearl .env-base { background: linear-gradient(155deg, #f6e7dc, #ebd2c2); border-color: rgba(168, 114, 44, 0.45); }
+    .env-top-flap {
+      position: absolute; top: 0; left: 0; right: 0; height: 58%;
+      background: linear-gradient(180deg, #3e2057, #221036);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); z-index: 4;
+    }
+    body.theme-pearl .env-top-flap { background: linear-gradient(180deg, #efd8c9, #e1c0ac); }
+    .seal-envelope.opened .env-top-flap { transform: rotateX(180deg); z-index: 1; }
+    .wax-medallion {
+      position: absolute; top: 48%; left: 50%; transform: translate(-50%, -50%);
+      z-index: 6; width: 64px; height: 64px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ff8fab, #be185d 58%, #6b0f32);
+      border: 2px solid rgba(255, 240, 184, 0.78);
+      box-shadow: 0 8px 24px rgba(190, 24, 93, 0.5);
+      display: grid; place-items: center; font-size: 1.4rem; color: #fff6db;
+      transition: transform 0.45s ease, opacity 0.45s ease;
+    }
+    .seal-envelope.opened .wax-medallion { opacity: 0; transform: translate(-50%, -50%) scale(0.45); pointer-events: none; }
+    .letter-sheet {
+      width: 100%; background: linear-gradient(160deg, #fffdf8 0%, #f8ece2 100%); color: #291622;
+      border-radius: 22px; border: 1.5px solid rgba(182, 134, 35, 0.42);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.52); max-height: 0; opacity: 0; overflow: hidden;
+      padding: 0 clamp(1.3rem, 4vw, 2.3rem);
+      transition: max-height 0.85s ease, opacity 0.6s ease, padding 0.5s ease;
+    }
+    .letter-sheet.opened { max-height: 1500px; opacity: 1; padding: clamp(1.5rem, 4vw, 2.4rem); }
+    .typewriter-copy { font-size: clamp(0.98rem, 2.1vw, 1.1rem); line-height: 1.98; white-space: pre-wrap; margin: 0; min-height: 150px; }
+    .caret-blink { display: inline-block; width: 2px; height: 1.1em; background: #9d174d; margin-left: 2px; vertical-align: text-bottom; animation: blinkCaret 0.85s steps(1) infinite; }
+    @keyframes blinkCaret { 50% { opacity: 0; } }
+
+    /* =====================================================================
+       9. CHAPTER 5: CRYSTAL JAR OF 12 WISHES
+       ===================================================================== */
+    .jar-panel { max-width: 680px; text-align: center; }
+    .crystal-jar { position: relative; width: 200px; height: 252px; margin: 0.6rem auto 1.2rem; cursor: pointer; }
+    .crystal-jar.wobble { animation: jarWobble 0.45s ease; }
+    @keyframes jarWobble { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
+    .jar-cap {
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 114px; height: 26px; border-radius: 10px 10px 6px 6px;
+      background: linear-gradient(90deg, #8c6212, #fff0b8 48%, #b68623 82%, #7c560e); z-index: 3;
+    }
+    .jar-vessel {
+      position: absolute; top: 22px; left: 50%; transform: translateX(-50%);
+      width: 182px; height: 220px; border-radius: 36px 36px 46px 46px;
+      border: 2px solid rgba(255, 240, 184, 0.56);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 158, 181, 0.08) 52%, rgba(255, 255, 255, 0.14));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: inset 0 0 34px rgba(230, 190, 90, 0.2), 0 18px 40px rgba(0, 0, 0, 0.34);
+      overflow: hidden;
+    }
+    .wish-orb {
+      position: absolute; width: 14px; height: 14px; border-radius: 50%;
+      background: radial-gradient(circle, #fff 12%, #fff0b8 54%, rgba(255, 158, 181, 0.2) 100%);
+      box-shadow: 0 0 14px rgba(255, 240, 184, 0.9);
+      animation: orbFloat 4.4s ease-in-out infinite alternate; transition: opacity 0.4s ease;
+    }
+    .wish-orb.lit-wish { opacity: 0.3; }
+    @keyframes orbFloat { 0% { transform: translate(0, 0) scale(0.95); } 100% { transform: translate(5px, -11px) scale(1.1); } }
+
+    /* =====================================================================
+       10. CHAPTER 6: GOLDEN SCRATCH-TO-REVEAL VIP GIFT CARD
+       ===================================================================== */
+    .vip-panel { max-width: 540px; width: 100%; }
+    .scratch-box {
+      position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 224px;
+      border-radius: 22px; overflow: hidden; border: 2px solid rgba(255, 240, 184, 0.72);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.56); margin-bottom: 1.15rem;
+    }
+    .vip-prize-layer {
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(135deg, #210e36 0%, #4c1744 52%, #190b29 100%);
+      color: #fff8e7; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 1.4rem;
+    }
+    #foil-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; transition: opacity 0.6s ease; }
+    #foil-canvas.revealed { opacity: 0; pointer-events: none; }
+
+    /* =====================================================================
+       11. MUSIC STUDIO & CHAPTER NAVIGATION DOCK
+       ===================================================================== */
+    .bottom-dock-wrap {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+      padding: 0 0.6rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem; pointer-events: none;
+    }
+    .studio-bar, .chapter-bar {
+      pointer-events: auto; width: min(100%, 780px);
+      background: rgba(13, 8, 28, 0.92); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(230, 190, 90, 0.32); border-radius: 999px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72);
+    }
+    body.theme-pearl .studio-bar,
+    body.theme-pearl .chapter-bar {
+      background: rgba(255, 252, 248, 0.95);
+      border-color: rgba(168, 114, 44, 0.28);
+      box-shadow: 0 16px 40px rgba(126, 78, 56, 0.18);
+    }
+    .studio-bar { padding: 0.34rem 0.65rem; display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; }
+    .s-btn {
+      min-width: 38px; min-height: 38px; border-radius: 50%; display: grid; place-items: center;
+      font-size: 0.88rem; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(230, 190, 90, 0.3);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .s-btn:hover { transform: scale(1.06); }
+    .s-btn.primary { background: linear-gradient(135deg, #fff3c4, #e6be5a); color: #1c1205; border: none; font-weight: 800; }
+    .track-pick {
+      flex: 1; min-width: 110px; max-width: 350px; min-height: 38px; padding: 0 0.65rem;
+      border-radius: 999px; border: 1px solid rgba(230, 190, 90, 0.3); background: rgba(255, 255, 255, 0.05);
+      font-size: 0.78rem; font-weight: 700; text-overflow: ellipsis;
+    }
+    .track-pick option { background: #140b29; color: #fdf9f3; }
+    body.theme-pearl .track-pick option { background: #fffefb; color: #2c1721; }
+
+    .eq-meter { display: flex; align-items: flex-end; gap: 2.5px; height: 18px; flex-shrink: 0; }
+    .eq-col { width: 3px; height: 5px; border-radius: 999px; background: #e6be5a; }
+    .eq-meter.active .eq-col { animation: eqPulse 0.72s ease-in-out infinite alternate; }
+    .eq-meter.active .eq-col:nth-child(2) { animation-delay: 0.14s; animation-duration: 0.55s; }
+    .eq-meter.active .eq-col:nth-child(3) { animation-delay: 0.28s; animation-duration: 0.8s; }
+    .eq-meter.active .eq-col:nth-child(4) { animation-delay: 0.1s; animation-duration: 0.65s; }
+    @keyframes eqPulse { 0% { height: 4px; } 100% { height: 18px; } }
+
+    .vol-box { display: none; align-items: center; gap: 0.3rem; flex-shrink: 0; }
+    @media (min-width: 640px) { .vol-box { display: flex; } }
+    .vol-box input[type="range"] { width: 68px; accent-color: #e6be5a; }
+
+    .chapter-bar { padding: 0.26rem; display: flex; align-items: center; justify-content: space-between; gap: 0.18rem; }
+    .ch-nav {
+      flex: 1; min-width: 44px; min-height: 44px; border-radius: 999px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      font-size: 0.64rem; font-weight: 700; color: rgba(224, 208, 194, 0.7);
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+    body.theme-pearl .ch-nav { color: rgba(108, 68, 82, 0.72); }
+    .ch-nav.current { background: rgba(230, 190, 90, 0.24); color: #fff0b8; }
+    body.theme-pearl .ch-nav.current { color: #8c6212; }
+
+    /* Modals & Toast */
+    .dialog-backdrop {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 105;
+      background: rgba(6, 3, 15, 0.72); backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1rem; opacity: 0; visibility: hidden; transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    .dialog-backdrop.open { opacity: 1; visibility: visible; }
+    .dialog-sheet {
+      width: min(100%, 480px); max-height: 88dvh; overflow-y: auto; border-radius: 26px;
+      background: rgba(13, 8, 28, 0.96); border: 1px solid rgba(230, 190, 90, 0.34);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.7); padding: 1.6rem;
+      transform: translateY(14px) scale(0.96); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.theme-pearl .dialog-sheet {
+      background: rgba(255, 252, 248, 0.98);
+      border-color: rgba(168, 114, 44, 0.3);
+      color: #2c1721;
+    }
+    .dialog-backdrop.open .dialog-sheet { transform: translateY(0) scale(1); }
+    .form-row { margin-bottom: 0.9rem; }
+    .form-row label { display: block; font-size: 0.8rem; font-weight: 700; color: #e6be5a; margin-bottom: 0.32rem; }
+    body.theme-pearl .form-row label { color: #8c6212; }
+    .form-row input, .form-row textarea {
+      width: 100%; min-height: 44px; padding: 0.62rem 0.88rem; border-radius: 12px;
+      border: 1px solid rgba(230, 190, 90, 0.32); background: rgba(255, 255, 255, 0.06); font-size: 0.92rem;
+    }
+    body.theme-pearl .form-row input, body.theme-pearl .form-row textarea {
+      border-color: rgba(168, 114, 44, 0.32); background: rgba(255, 255, 255, 0.75); color: #2c1721;
+    }
+
+    .toast-banner {
+      position: fixed; top: calc(4.8rem + env(safe-area-inset-top, 0px)); left: 50%;
+      transform: translate(-50%, -18px); z-index: 120; padding: 0.62rem 1.25rem;
+      border-radius: 999px; background: rgba(13, 8, 28, 0.95);
+      border: 1px solid rgba(255, 240, 184, 0.68); color: #fff0b8;
+      font-size: 0.85rem; font-weight: 700; opacity: 0; pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    body.theme-pearl .toast-banner { background: #fffefb; color: #8c6212; border-color: rgba(168, 114, 44, 0.55); }
+    .toast-banner.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="portal-locked">
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- 1. CLOSED 3D Crystal & Rose-Gold Gift Box Opening Portal -->
+  <section class="gift-portal" id="gift-portal" role="dialog" aria-modal="true">
+    <div class="closed-box-stage" id="closed-box-trigger" title="ስጦታውን ክፈቺው">
+      <div class="closed-box-3d">
+        <div class="box-side bs-front"><span class="golden-seal-clasp">✦</span></div>
+        <div class="box-side bs-back"></div>
+        <div class="box-side bs-right"></div>
+        <div class="box-side bs-left"></div>
+        <div class="box-side bs-bottom"></div>
+        <div class="box-lid-assembly">
+          <div class="box-lid-cap"><div class="satin-bow">🎀 ✨</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-pill" id="portal-pill">ለምርጧ ጓደኛዬ ለምለም ኪ/ማርያም ለልደት የመልካም ምኞት ስጦታ</div>
+    <h1 class="serif shimmer-gold" id="portal-title" style="font-size:clamp(1.85rem,4.8vw,3.1rem);margin:0.2rem 0 0.7rem;">
+      ለውዷ ምርጥ ጓደኛዬ የተዘጋጀ የመልካም ምኞት ልደት ስጦታ
+    </h1>
+    <p id="portal-desc" style="max-width:520px;line-height:1.78;margin:0 0 1.85rem;opacity:0.9;">
+      ከጓደኛሽ 🙄🙄 ማለቴ የስራ ባልደረባሽ 😅😅😅 የመልካም ምኞት በልዩ መንገድ የተዘጋጀ የልደት ስጦታ ለመግለጥ ከታች ያለውን ቁልፍ ይጫኑ።
+    </p>
+    <button class="btn-gold" id="open-box-btn" type="button">ስጦታውን ክፈቺው ✨</button>
+  </section>
+
+  <!-- Sticky Header -->
+  <header class="top-header">
+    <div class="brand-group">
+      <div class="brand-gem">🏮</div>
+      <div class="brand-title" id="header-brand">ለምርጧ ጓደኛዬ </div>
+    </div>
+    <div class="top-controls">
+      <button class="top-btn" id="lang-btn" type="button" aria-label="Language">EN</button>
+      <button class="top-btn" id="theme-btn" type="button" aria-label="Theme">☀️</button>
+      <button class="top-btn" id="share-link-btn" type="button" aria-label="Share Link">🔗</button>
+    </div>
+  </header>
+
+  <!-- 6 Interactive 7D Chapters -->
+  <main class="sanctuary-flow">
+    <!-- Chapter 1: Twilight Sky Lanterns Cinema -->
+    <section class="chapter-sec" id="ch1">
+      <div class="sec-head">
+        <div class="sec-pill" id="ch1-pill">የመጀመሪያው የመልካም ምኞቴ ላንቺ</div>
+        <h2 class="sec-title shimmer-gold" id="ch1-title">የምኞት ሰማይ ፋኖሶች</h2>
+        <p class="sec-sub" id="ch1-sub">ፋኖሶቹ ሲነሱ፣ ወደ ወርቃማ ልብና ጽሑፍ ሲቀየሩ፣ እና ልዩ የሆነ የልደት ምኞቴ ደብዳቤው ሲገለጥ ይመልከቱ።</p>
+      </div>
+
+      <div class="lantern-stage" id="lantern-stage">
+        <canvas id="lantern-canvas"></canvas>
+
+        <!-- Top HUD inside Lantern Scene -->
+        <div class="lantern-hud-top">
+          <div class="lantern-title-badge" id="lantern-headline">ለሊ happy birthday</div>
+          <div class="phase-pills">
+            <button type="button" class="phase-btn active" data-phase="0" id="ph-btn-0">🏮 ፋኖሶች</button>
+            <button type="button" class="phase-btn" data-phase="1" id="ph-btn-1">💖 ልብ</button>
+            <button type="button" class="phase-btn" data-phase="2" id="ph-btn-2">✨ ጽሑፍ</button>
+            <button type="button" class="phase-btn" data-phase="3" id="ph-btn-3">📜 ደብዳቤ</button>
+          </div>
+        </div>
+
+        <!-- Glowing CSS Lantern Trigger -->
+        <button type="button" class="hero-lantern-cta" id="hero-lantern-cta">
+          <span class="lantern-body-css lit"><span class="flame-css"></span></span>
+          <span class="hero-lantern-label" id="hero-lantern-label">ክፈቺው ✨</span>
+        </button>
+
+        <!-- Phase 4: Glowing Parchment-Cream Letter Card -->
+        <div class="sky-letter-overlay" id="sky-letter-overlay" role="dialog" aria-modal="false">
+          <div class="parchment-card">
+            <div class="parchment-to" id="parch-to">ለውዷ</div>
+            <h3 class="parchment-title" id="parch-title">ለሊ happy birthday</h3>
+            <p class="parchment-body" id="parch-body"></p>
+            <div class="parchment-sign" id="parch-sign">ከጓደኛሽ እረስቼው🙄🙄 ማለቴ የስራ ባልደረባሽ 😅😅😅 — መልካም ልደት 🌸 (ካሊድ በያን)</div>
+            <button type="button" class="btn-gold" id="close-sky-letter-btn" style="min-height:42px;padding:0.55rem 1.4rem;font-size:0.86rem;">↺ ወደ ሰማዩ ተመለስ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lantern-controls-bar">
+        <button type="button" class="btn-outline" id="burst-now-btn">🎆 ርችት</button>
+        <button type="button" class="btn-gold" id="next-phase-btn">▶ ቀጣዩን አሳይ</button>
+        <button type="button" class="btn-outline" id="toggle-cycle-btn">⏸ ራስ-ሰር አቁም</button>
+      </div>
+    </section>
+
+    <!-- Chapter 2: Interactive 3D Wish Cake -->
+    <section class="chapter-sec" id="ch2">
+      <div class="sec-head">
+        <div class="sec-pill" id="ch2-pill">ሁለተኛው የመልካም ምኞት ኬክ</div>
+        <h2 class="sec-title shimmer-gold" id="ch2-title"> የልደት ኬክና ሻማዎች</h2>
+        <p class="sec-sub" id="ch2-sub">የልብሽን ውድ ምኞት በልብሽ አስቢና እያንዳንዱን ሻማ ወይም ሁሉንም በአንድ ጊዜ በመንካት በደስታ አጥፊው።</p>
+      </div>
+      <div class="luxe-panel cake-panel">
+        <div class="cake-stage">
+          <div class="cake-plate"></div>
+          <div class="tier tier-1"></div>
+          <div class="tier tier-2"></div>
+          <div class="candles-row" id="candles-row"></div>
+        </div>
+        <p id="cake-caption" style="color:#ffdd8a;font-weight:700;margin:0 0 1.2rem;"></p>
+        <div style="display:flex;justify-content:center;gap:0.7rem;flex-wrap:wrap;">
+          <button class="btn-gold" id="extinguish-all-btn" type="button">💨 ሁሉንም ለማጥፋት</button>
+          <button class="btn-outline" id="relight-all-btn" type="button">🕯️ መልሰሽ ለማብራት</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: 8-Card 3D Holographic Flip Polaroid Gallery -->
+    <section class="chapter-sec" id="ch3">
+      <div class="sec-head">
+        <div class="sec-pill" id="ch3-pill">ሶስተኛው ትዝታዎቻችን</div>
+        <h2 class="sec-title shimmer-gold" id="ch3-title">ያንቺ እና ምርጥ የጓደኝነት ትዝታዎች </h2>
+        <p class="sec-sub" id="ch3-sub">ካርዶቹን በመንካት ጀርባቸውን ድንቅ ጽሑፎችን አንብቢያቸው።</p>
+      </div>
+      <div class="cards-grid-8" id="polaroids-container"></div>
+    </section>
+
+    <!-- Chapter 4: Wax-Sealed 3D Envelope & Typewriter Letter -->
+    <section class="chapter-sec" id="ch4">
+      <div class="sec-head">
+        <div class="sec-pill" id="ch4-pill">አራተኛው ልዩ ላንቺ የተመኘሁት የልደት ደብዳቤ</div>
+        <h2 class="sec-title shimmer-gold" id="ch4-title">ለምርጥ ጓደኛዬ እየረሳዉት እኮ ነው 🤪🤪 ምርጧ የስራ ባልደረባዬ የተጻፈ ልዩ የመልካም ምኞት ደብዳቤ</h2>
+        <p class="sec-sub" id="ch4-sub">የሮዝ ማኅተሙን በመንካት በጥንቃቄ የተመረጡ ቃላትን የያዘውን ልዩ ደብዳቤ ይክፈቱ።</p>
+      </div>
+      <div class="letter-stack">
+        <div class="seal-envelope" id="seal-envelope" role="button" tabindex="0">
+          <div class="env-base"></div>
+          <div class="env-top-flap"></div>
+          <div class="wax-medallion">❤</div>
+        </div>
+        <article class="letter-sheet" id="letter-sheet">
+          <p class="typewriter-copy" id="typewriter-copy"></p>
+          <div style="display:flex;justify-content:flex-end;margin-top:1.1rem;">
+            <button class="btn-outline" id="replay-typewriter-btn" type="button" style="color:#2c1721;border-color:rgba(140,98,18,0.45);background:rgba(255,255,255,0.72);">↺ እንደገና አንብብ</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Chapter 5: Crystal Jar of 12 Wishes -->
+    <section class="chapter-sec" id="ch5">
+      <div class="sec-head">
+        <div class="sec-pill" id="ch5-pill">አምስተኛው የ12 ምኞቶች ማሰሮ</div>
+        <h2 class="sec-title shimmer-gold" id="ch5-title">የ12 በረከቶችና ምኞቶች ማሰሮ</h2>
+        <p class="sec-sub" id="ch5-sub">ማሰሮውን በመንካት ለአዲሱ ዓመትሽ የተመረጠ አንድ አንድ ብሩህ ምኞት ተቀበዪ።</p>
+      </div>
+      <div class="luxe-panel jar-panel">
+        <div class="crystal-jar" id="crystal-jar" role="button" tabindex="0">
+          <div class="jar-cap"></div>
+          <div class="jar-vessel" id="jar-vessel"></div>
+        </div>
+        <p id="wishes-counter" style="color:#ffdd8a;font-weight:700;margin:0 0 1.1rem;">0 / 12 ምኞቶች ታይተዋል</p>
+        <button class="btn-gold" id="draw-wish-btn" type="button">✨ ምኞት አውጣ</button>
+      </div>
+    </section>
+
+    <!-- Chapter 6: Golden Scratch-to-Reveal VIP Gift Card -->
+    <section class="chapter-sec" id="ch6">
+      <div class="sec-head">
+        <div class="sec-pill" id="ch6-pill">ስድስተኛው VIP ስጦታ ካርድ</div>
+        <h2 class="sec-title shimmer-gold" id="ch6-title">የምርጥ ጓደኛ VIP የወርቅ ካርድ</h2>
+        <p class="sec-sub" id="ch6-sub">የወርቅ ሽፋኑን በጣትሽ ወይም በመዳፍሽ በመቧጨር ልዩ የክብር ስጦታዎን ይግለጡ።</p>
+      </div>
+      <div class="luxe-panel vip-panel">
+        <div class="scratch-box">
+          <div class="vip-prize-layer">
+            <div style="font-size:0.72rem;letter-spacing:0.2em;color:#fff0b8;font-weight:700;">ANYTIME YOU NEED ME • VIP PASS</div>
+            <div id="vip-recipient" style="font-size:0.88rem;color:#ffd6e0;margin-top:0.35rem;">ለ፡ ለሊ</div>
+            <div id="vip-prize-text" class="serif" style="font-size:clamp(1.18rem,3.4vw,1.65rem);font-weight:700;margin:0.42rem 0 0.65rem;color:#fff7d6;"></div>
+            <div id="vip-pass-code" style="font-size:0.74rem;letter-spacing:0.15em;padding:0.25rem 0.78rem;border-radius:999px;border:1px solid rgba(255,240,184,0.48);color:#fff0b8;">VIP-FOREVER-2019</div>
+          </div>
+          <canvas id="foil-canvas"></canvas>
+        </div>
+        <div style="display:flex;justify-content:center;gap:0.7rem;flex-wrap:wrap;">
+          <button class="btn-gold" id="instant-vip-btn" type="button">🎁 ወዲያውኑ ለመግለጥ</button>
+          <button class="btn-outline" id="refoil-vip-btn" type="button">↺ እንደገና ለመሸፈን</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Music Studio + Chapter Navigation Dock -->
+  <div class="bottom-dock-wrap">
+    <div class="studio-bar">
+      <div style="display:flex;align-items:center;gap:0.24rem;flex-shrink:0;">
+        <button class="s-btn" id="prev-song-btn" type="button" aria-label="Previous Track">⏮</button>
+        <button class="s-btn primary" id="toggle-song-btn" type="button" aria-label="Play or Pause">▶</button>
+        <button class="s-btn" id="next-song-btn" type="button" aria-label="Next Track">⏭</button>
+      </div>
+      <select class="track-pick" id="song-selector" aria-label="Select Birthday Song"></select>
+      <div class="eq-meter" id="eq-meter"><span class="eq-col"></span><span class="eq-col"></span><span class="eq-col"></span><span class="eq-col"></span></div>
+      <div class="vol-box">
+        <span style="font-size:0.82rem;">🔊</span>
+        <input type="range" id="song-volume" min="0" max="100" step="2" value="65" />
+      </div>
+    </div>
+
+    <nav class="chapter-bar" aria-label="Chapter Navigation">
+      <button class="ch-nav current" data-sec="ch1" type="button"><span>🏮</span><span class="ch-lbl">ፋኖሶች</span></button>
+      <button class="ch-nav" data-sec="ch2" type="button"><span>🎂</span><span class="ch-lbl">ኬክ</span></button>
+      <button class="ch-nav" data-sec="ch3" type="button"><span>📸</span><span class="ch-lbl">ትዝታ</span></button>
+      <button class="ch-nav" data-sec="ch4" type="button"><span>💌</span><span class="ch-lbl">ደብዳቤ</span></button>
+      <button class="ch-nav" data-sec="ch5" type="button"><span>🫙</span><span class="ch-lbl">ምኞት</span></button>
+      <button class="ch-nav" data-sec="ch6" type="button"><span>🎁</span><span class="ch-lbl">VIP</span></button>
+    </nav>
+  </div>
+
+  <!-- Wish Modal -->
+  <div class="dialog-backdrop" id="wish-dialog" role="dialog" aria-modal="true">
+    <div class="dialog-sheet" style="text-align:center;">
+      <div style="font-size:2.3rem;margin-bottom:0.35rem;">🌸</div>
+      <div class="sec-pill" id="wish-dialog-badge">1 / 12</div>
+      <p id="wish-dialog-msg" style="font-size:1.14rem;line-height:1.88;margin:0.8rem 0 1.4rem;"></p>
+      <button class="btn-gold" id="close-wish-dialog" type="button">አመሰግናለሁ ✨</button>
+    </div>
+  </div>
+
+  <!-- Personalization Drawer -->
+  <div class="dialog-backdrop" id="edit-dialog" role="dialog" aria-modal="true">
+    <div class="dialog-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <h3 class="serif shimmer-gold" id="edit-dialog-title" style="margin:0;font-size:1.38rem;">ስጦታውን ያብጁ</h3>
+        <button class="top-btn" id="close-edit-dialog" type="button">✕</button>
+      </div>
+      <form id="edit-form">
+        <div class="form-row"><label for="f-friend" id="l-friend">የምርጥ ጓደኛዎ ስም</label><input id="f-friend" type="text" maxlength="60" /></div>
+        <div class="form-row"><label for="f-sender" id="l-sender">የእርስዎ ስም</label><input id="f-sender" type="text" maxlength="60" /></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.7rem;">
+          <div class="form-row"><label for="f-year" id="l-year">ዓመት / ምዕራፍ</label><input id="f-year" type="text" maxlength="24" /></div>
+          <div class="form-row"><label for="f-date" id="l-date">የልደት ቀን</label><input id="f-date" type="text" maxlength="32" /></div>
+        </div>
+        <div class="form-row"><label for="f-vip" id="l-vip">የVIP ስጦታ ቃል / ሽልማት</label><input id="f-vip" type="text" maxlength="100" /></div>
+        <div class="form-row"><label for="f-note" id="l-note">ብጁ የደብዳቤ መልእክት (አማራጭ)</label><textarea id="f-note" rows="4" maxlength="1000"></textarea></div>
+        <div style="display:flex;gap:0.65rem;justify-content:flex-end;flex-wrap:wrap;">
+          <button type="button" class="btn-outline" id="reset-form-btn">↺ ነባር ይሁን</button>
+          <button type="submit" class="btn-gold" id="save-form-btn">✓ አስቀምጥ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+      const STORE_KEY = "lemlem_birthday_gift_7d_v7";
+      const $ = (id) => document.getElementById(id);
+
+      const DEFAULTS = {
+        friendName: "ለምለም ኪ/ማርያም",
+        senderName: "ካሊድ በያን",
+        yearTag: "2019",
+        birthDate: "ታህሳስ 12"
+      };
+
+      const COPY = {
+        am: {
+          hdrTitle: "ለምርጧ ጓደኛዬ ",
+          portalPill: "ለምርጧ ጓደኛዬ ለምለም ኪ/ማርያም ለልደት የመልካም ምኞት ስጦታ",
+          portalTitle: "ለውዷ ምርጥ ጓደኛዬ የተዘጋጀ የመልካም ምኞት ልደት ስጦታ",
+          portalDesc: "ከጓደኛሽ 🙄🙄 ማለቴ የስራ ባልደረባሽ 😅😅😅 የመልካም ምኞት በልዩ መንገድ የተዘጋጀ የልደት ስጦታ ለመግለጥ ከታች ያለውን ቁልፍ ይጫኑ።",
+          openBtn: "ስጦታውን ክፈቺው ✨",
+          s1Tag: "የመጀመሪያው የመልካም ምኞቴ ላንቺ",
+          s1Title: "የምኞት ሰማይ ፋኖሶች",
+          s1Desc: "ፋኖሶቹ ሲነሱ፣ ወደ ወርቃማ ልብና ጽሑፍ ሲቀየሩ፣ እና ልዩ የሆነ የልደት ምኞቴ ደብዳቤው ሲገለጥ ይመልከቱ።",
+          lanternHeadline: "ለሊ happy birthday",
+          lanternMorphText: "መልካም ልደት!",
+          phaseLabels: ["🏮 ፋኖሶች", "💖 ልብ", "✨ ጽሑፍ", "📜 ደብዳቤ"],
+          lanternBtnLabel: "ክፈቺው ✨",
+          nextPhaseBtn: "▶ ቀጣዩን አሳይ",
+          
+          burstBtn: "🎆 ርችት",
+          parchTo: "ለውዷ",
+          parchTitle: "ምርጥ ጓደኛዬ",
+          parchBody: "ወደ ሰማይ የሚነሳ እያንዳንዱ ፋኖስ አንድ ውድ ምኞት እንደሚሸከም አስቢው ።\nእኔ አንድ ምኞት ብቻ ቢኖረኝ፣ ሺህ ጊዜ ደጋግሜ የምመኝልሽ አንቺ ሁልጊዜም ደስተኛ፣ ሰላማዊ እና ብርሃናማ እንድትሆኚ ነው።\n\nበሕይወቴ ውስጥ አስተማሪዬ መካሪዬ እና ሁሌም ከጎኔ ሳጠፊ ብርሃን ስለሆንሽ ከልብ አመሰግናለሁ።",
+          parchSign: "ከጓደኛሽ 🙄🙄እረስቼው ማለቴ ከስራ ባልደረባሽ 😅😅😅 — መልካም ልደት 🌸",
+          parchClose: "↺ ወደ ሰማዩ ተመለስ",
+          s2Tag: "ሁለተኛው የመልካም ምኞት ኬክ",
+          s2Title: "የልደት ኬክና ሻማዎች",
+          s2Desc: "የልብሽን ውድ ምኞት በልብሽ አስቢና እያንዳንዱን ሻማ ወይም ሁሉንም በአንድ ጊዜ በመንካት በደስታ አጥፊው።",
+          blowAll: "💨 ሁሉንም ለማጥፋት",
+          relight: "🕯️ መልሰሽ ለማብራት",
+          litCount: (n) => `${n} ሻማዎች በብርሃን በርተዋል — ምኞትሽን በልብሽ ያዢ! ከዚያም እያንዳንዱን ወይም ሁሉንም በአንዴ ማጥፋት`,
+          allOutMsg: "✨ ምኞትሽ ሁሉ ይሰመርልሽ! መልካም ልደት ውዷ ምርጥ ጓደኛዬ! 🎉",
+          s3Tag: "ሶስተኛው ትዝታዎቻችን",
+          s3Title: "ያንቺ እና ምርጥ የጓደኝነት ትዝታዎች ",
+          s3Desc: "ካርዶቹን በመንካት ጀርባቸውን ድንቅ ጽሑፎችን አንብቢያቸው።",
+          flipPrompt: "ለማገላበጥ ይንኩ",
+          flipReturn: "ወደ ፊት መልስ",
+          s4Tag: "አራተኛው ልዩ ላንቺ የተመኘሁት የልደት ደብዳቤ",
+          s4Title: " ልዩ የመልካም ምኞት ደብዳቤ",
+          s4Desc: "የሮዝ ማኅተሙን በመንካት በጥንቃቄ የተመረጡ ቃላትን የያዘውን ልዩ ደብዳቤ ይክፈቱ።",
+          replayBtn: "↺ እንደገና አንብብ",
+          s5Tag: "አምስተኛው የ12 ምኞቶች ማሰሮ",
+          s5Title: "የ12 በረከቶችና ምኞቶች ማሰሮ",
+          s5Desc: "ማሰሮውን በመንካት ለአዲሱ ዓመትሽ የተመረጠ አንድ አንድ ብሩህ ምኞት ተቀበዪ።",
+          drawWish: "✨ ምኞት አውጣ",
+          wishCount: (n) => `${n} / 12 ምኞቶች ተገልጠዋል`,
+          wishClose: "አመሰግናለሁ ✨",
+          s6Tag: "ስድስተኛው VIP ስጦታ ካርድ",
+          s6Title: "የምርጥ ጓደኛ VIP የወርቅ ካርድ",
+          s6Desc: "የወርቅ ሽፋኑን በጣትሽ ወይም በመዳፍሽ በመቧጨር ልዩ የክብር ስጦታዎን ይግለጡ።",
+          vipForPrefix: "ለ፡ ",
+          revealVip: "🎁 ወዲያውኑ ግለጥ",
+          resetVip: "↺ እንደገና ሸፍን",
+          scratchPrompt: "እዚህ ይቧጭሩ ✨",
+          navLabels: ["ፋኖሶች", "ኬክ", "ትዝታ", "ደብዳቤ", "ምኞት", "VIP"],
+          editTitle: "ስጦታውን ያብጁ",
+          lblFriend: "የምርጥ ጓደኛዎ ስም",
+          lblSender: "የእርስዎ ስም",
+          lblYear: "ዓመት / ምዕራፍ",
+          lblDate: "የልደት ቀን",
+          lblVip: "የVIP ስጦታ ቃል / ሽልማት",
+          lblLetter: "ብጁ የደብዳቤ መልእክት (አማራጭ)",
+          resetEdit: "↺ ነባር ይሁን",
+          saveEdit: "✓ አስቀምጥ",
+          copiedToast: "🔗 የማጋሪያ ማገናኛው ተቀድቷል!",
+          savedToast: "✨ ለውጦቹ በሚገባ ተቀምጠዋል!",
+          heroFriend: DEFAULTS.friendName,
+          defaultSender: DEFAULTS.senderName,
+          defaultVip: "ዛሬ የመረጥሽው ቡና እና ኬክ በእኔ ወጪ ነው! እንኳን ደስ አለሽ 😅😅 እዚህ ድረስ አንብበሽ መተሽ በቃ በድጋሜ እንኳን ተወለድሽ  እእ😅😅  ",
+          defaultLetter: (to, from) =>
+            `ውድ ${to}፣\n\nእንኳን ለዚህች ብርሃናማ እና በደስታ የተሞላች የልደት ቀን በሰላም አደረሰሽ! በሕይወቴ ጉዞ ውስጥ በታማኝነት፣ በጥልቅ አክብሮት፣ በጥንካሬ እና በማይታክት ድጋፍ ከጎኔ ስለቆምሽ ሁልጊዜም ከልብ አመሰግናለሁ።\n\nከአንቺ ጋር በደስታ የሳቅናቸው ሳቆች እና ያዘንባቸው ቀናቶች፣ የተካፈልናቸው ቅን ምክሮች፤ በህይወቴ ካንቺ የተማርኳቸው ትምህርቶች እና የጸናው ወዳጅነታችን በሕይወቴ ውስጥ በምንም የማይተኩ ውድ ሀብቶች ናቸው። አዲሱ የእድሜ ዘመንሽ የጤና፣ የሰላም፣ የተሳኩ ሕልሞች እና የከፍታ እንዲሆን ከልብ እመኛለሁ።\n\nሁሌም ደስተኛ ሰላም ሁኚሊኝ ሺ አመት ያኑርሽ — መልካም ልደት! ጓደኛሽ አሁንም ተሳሳትኩ🙄🙄 ማለቴ የስራ ባልደረባሽ 😅😅😅\n${from} 🌸`,
+          memories: [
+            { title: "የፍቅርና የፈገግታ ጊዜ", img: "l.jpg", emoji: "🤗", grad: "linear-gradient(135deg,#ec4899,#f59e0b)", note: "ሁልጊዜም ለሰዎች የምታሳዪው ደግነት እና ፍቅር ህይወትን ያሳምራል! እንዲሁም ደግነትሽ ቀንን ያረዝማል፤ ሞቅ ያለ እቅፍሽና ንጹሕ ፈገግታሽ በዙሪያሽ ላሉ ሁሉ የመረጋጋትና  ሰላምንና ደስታን ይሰጣል። ሁሉም ደግነትሽ ሰላምሽ ይብዛ" },
+            { title: "የልብ ውበትና ፀጋ", img: "l2.jpg", emoji: "💎", grad: "linear-gradient(135deg,#8b5cf6,#ec4899)", note: "ጊዜ የማይሽረው ውበትሽ፣ ፀጋሽ እና በራስ መተማመንሽ ሁልጊዜም በክብር ያበራል። " },
+            { title: "የረቀቀ ጥበብ ድምቀት", img: "l5.jpg", emoji: "🖤", grad: "linear-gradient(135deg,#334155,#9d174d)", note: "ምንም ማጋነን የማያስፈልገው ግርማ ሞገስሽ ከውስጥሽ የሚፈልቀውን ጥበብና ሰላም በጸጥታ ይናገራል።" },
+            { title: "የስኬት/የድል ቀን — MBA", img: "l3.jpg", emoji: "🎓", grad: "linear-gradient(135deg,#b91c1c,#1e1b4b)", note: "ለታላቅ ጥረትሽና ጽናትሽ ኩራት! ዛሬም ነገም የላቁ የድል ከፍታዎች ይጠብቁሻል። እንዲሁም ላሳለፍሽው ድካምና ለማይነቃነቅ ጽናትሽ ታላቅ ኩራት! ዛሬም ነገም የላቁ ስኬቶች የአንቺው ናቸው። ሁሌም ድል አይለይሽ"  },
+            { title: "የወርቃማ ምሽት ብርሃን", img: "l4.jpg", emoji: "🌅", grad: "linear-gradient(135deg,#ea580c,#0284c7)", note: "ሐይቁ ጀንበርን ሲያቅፍ እንደሚያብረቀርቅ፣ ፈገግታሽም ለእያንዳንዱ ቀን ተስፋና ሙቀት ያበርክታል። ሁሌም ፈገግ በይ" },
+            { title: "የማይደበዝዝ ቅርስ", img: "l1.jpg", emoji: "✨", grad: "linear-gradient(135deg,#1e293b,#64748b)", note: "በየትኛውም ቀለም ውስጥ ብርሃንሽ እና ልዩ የሚያብረቀርቀው ፈገግታሽ በፍጹም አይደበዝዝም። ቀለም ቢቀያየርም ድምቀትሽ አይቀየርም፤ በእያንዳንዱ ትዝታ ውስጥ የአንቺ ብርሃን ጎልቶ ይታያል።" },
+            { title: "የባህል ውበት", img: "l7.jpg", emoji: "🇪🇹", grad: "linear-gradient(135deg,#0ea5e9,#db2777)", note: "በኢትዮጵያዊ ባህል ልብስ እና በወርቅ ጌጥ የደመቀው ልዩ ፀጋሽና ውበትሽ ያኮራል።" },
+            { title: "ሞቅ ያለ ፈገግታ", img: "l6.jpg", emoji: "🌸", grad: "linear-gradient(135deg,#be123c,#f59e0b)", note: "ይህ ቤቱን የሚያበራው ሞቅ ያለ ፈገግታሽ ከፊትሽ በፍጹም አይለይ — መልካም ልደት!" }
+          ],
+          wishes: [
+            "አዲሱ እድሜ/የህይወት ዘመንሽ/ዓመትሽ በሰላም፣ በመረጋጋት እና በሙሉ ጤና የተሞላ ይሁን። በጤና፣ በረጅም እድሜ እና በማያልቅ ደስታ ተከበቢ! 🌟",
+            "የልብሽ ታላላቅ ሕልሞች በሚያምር ሁኔታ እውን ይሁኑልሽ። የልብሽ መሻት ሁሉ በሰላም ይፈጸምልሽ! 💖",
+            "በእያንዳንዱ ጠዋት ለደስታና ለምስጋና አዲስ ምክንያት ይኑርሽ።",
+            "በምትሄጂበት ሁሉ በረከት፣ ክብር እና ታማኝ ሰዎች ይከተሉሽ። በሁሉም ስራሽ ስኬትና ፍሬያማነት ይከተልሽ",
+            "ከችግር ይልቅ ጥንካሬ፣ ከጭንቀት ይልቅ ብሩህ ተስፋ ይብዛልሽ።",
+            "የደከምሽባቸውና ያሰብሻቸው ስራዎች ሁሉ ታላቅ ፍሬ ያፍሩ።",
+            "ንጹሕ ፈገግታሽ ከፊትሽ፣ ብርሃንሽ ከሕይወትሽ በፍጹም አይለይ።",
+            "ለሌሎች የምታደርጊው መልካምነት በእጥፍ ተባዝቶ ይመለስልሽ።",
+            "በአዲሱ እድሜሽ ውብ ጉዞዎችና አስደሳች አጋጣሚዎች ይብዙልሽ።",
+            "ልብሽ ሁልጊዜም በፍቅር፣ በድፍረት እና በሰላም ይሙላ።",
+            "የምትወጃቸው ሰዎች ሁሉ በደስታሽ ቀን ከጎንሽ በክብር ይቁሙ። እድሜሽ በበረከትና በፈገግታ ይሞላ! 🎂",
+            "እጅግ ልዩ እና ውድ ምርጥ ጓደኛ ነሽ ደግሞ አይደለሁም እንዳትዪ ዋ — መልካም ልደት!"
+          ]
+        },
+        en: {
+          hdrTitle: "For My Best Friend 🙄🙄 I mean Coworker 😅😅😅",
+          portalPill: "HAPPY BIRTHDAY • LEMLEM K/MARIAM",
+          portalTitle: "A Radiant 7D Birthday Keepsake For My Best Friend",
+          portalDesc: "Tap below to unfold a closed luxury gift box into twilight sky lanterns, a morphing golden heart, birthday melodies, and heartfelt words.",
+          openBtn: "Open the Gift ✨",
+          s1Tag: "CHAPTER 1 • SKY LANTERNS",
+          s1Title: "Sky Lanterns of Wishes",
+          s1Desc: "Watch hundreds of golden lanterns rise over the twilight lake, converge into a glowing heart, spell your wish, and unveil a letter.",
+          lanternHeadline: "Lemlem K/Mariam",
+          lanternMorphText: "Best Friend",
+          phaseLabels: ["🏮 Lanterns", "💖 Heart", "✨ Text", "📜 Letter"],
+          lanternBtnLabel: "Open it ✨",
+          nextPhaseBtn: "▶ Next Scene",
+          pauseCycleBtn: "⏸ Pause Auto",
+          resumeCycleBtn: "▶ Resume Auto",
+          burstBtn: "🎆 Fireworks",
+          parchTo: "TO",
+          parchTitle: "My Best Friend",
+          parchBody: "They say every lantern that rises to the sky carries a wish.\nI only had one, so I had to repeat it a thousand times: that you stay peaceful, radiant, and deeply joyful.\n\nIf you ever doubt what your friendship means to me, look up.",
+          parchSign: "Always in your corner 🌸",
+          parchClose: "↺ Back to the Sky",
+          s2Tag: "CHAPTER 2 • WISH CAKE",
+          s2Title: "3D Birthday Cake & Candles",
+          s2Desc: "Hold a precious wish in your heart and tap individual candles—or extinguish them all together in a celebratory burst.",
+          blowAll: "💨 Blow All Candles",
+          relight: "🕯️ Relight Candles",
+          litCount: (n) => `${n} candles glowing — make your wish!`,
+          allOutMsg: "✨ May every wish come true! Happy Birthday, Best Friend! 🎉",
+          s3Tag: "CHAPTER 3 • MEMORY POLAROIDS",
+          s3Title: "8 Unforgettable Friendship Memories",
+          s3Desc: "Tap any card to flip it in 3D for a heartfelt note.",
+          flipPrompt: "Tap to flip",
+          flipReturn: "Flip back",
+          s4Tag: "CHAPTER 4 • HEARTFELT LETTER",
+          s4Title: "A Letter From The Heart",
+          s4Desc: "Break the rose wax seal to read a typewriter birthday letter written specially for you.",
+          replayBtn: "↺ Replay Letter",
+          s5Tag: "CHAPTER 5 • 12 WISHES JAR",
+          s5Title: "Crystal Jar of 12 Blessings",
+          s5Desc: "Tap the glowing jar to draw an uplifting wish crafted for your year ahead.",
+          drawWish: "✨ Pull a Wish",
+          wishCount: (n) => `${n} / 12 Wishes Revealed`,
+          wishClose: "Thank You ✨",
+          s6Tag: "CHAPTER 6 • VIP GIFT CARD",
+          s6Title: "Best-Friend Golden VIP Card",
+          s6Desc: "Scratch the golden foil with your finger or cursor to uncover your special VIP birthday promise.",
+          vipForPrefix: "For: ",
+          revealVip: "🎁 Reveal Instantly",
+          resetVip: "↺ Re-Seal Foil",
+          scratchPrompt: "SCRATCH HERE ✨",
+          navLabels: ["Lanterns", "Cake", "Memories", "Letter", "Wishes", "VIP"],
+          editTitle: "Personalize Gift",
+          lblFriend: "Best Friend's Name",
+          lblSender: "Your Name",
+          lblYear: "Year / Milestone",
+          lblDate: "Birthday Date",
+          lblVip: "VIP Gift Card Promise",
+          lblLetter: "Custom Letter Message (Optional)",
+          resetEdit: "↺ Defaults",
+          saveEdit: "✓ Save Changes",
+          copiedToast: "🔗 Shareable link copied!",
+          savedToast: "✨ Saved smoothly!",
+          heroFriend: "Lemlem K/Mariam",
+          defaultSender: "Khalid Beyan",
+          defaultVip: "Lifetime Friendship & A Special Dinner/Coffee Date — Anytime You Need Me VIP Pass",
+          defaultLetter: (to, from) =>
+            `Dearest ${to},\n\nHappy Birthday! On this radiant day, I want to celebrate the rare warmth, resilience, honesty, and light you bring into my life. Having a best friend whose heart is as genuine as yours is a blessing I never take for granted.\n\nEvery shared laugh, every honest conversation, and every quiet moment of encouragement has shaped my journey for the better. May this new year surround you with vibrant health, peace of mind, and every dream you work toward.\n\nAlways in your corner,\n${from} 🌸`,
+          memories: [
+            { title: "Warm Embrace & Pure Joy", img: "l.jpg", emoji: "🤗", grad: "linear-gradient(135deg,#ec4899,#f59e0b)", note: "Your warm embrace and genuine smile bring instant comfort and joy to everyone around you." },
+            { title: "Timeless Poise & Elegance", img: "l2.jpg", emoji: "💎", grad: "linear-gradient(135deg,#8b5cf6,#ec4899)", note: "Your poise, confidence, and timeless grace shine effortlessly in every frame." },
+            { title: "Classic Serenity & Grace", img: "l3.jpg", emoji: "🖤", grad: "linear-gradient(135deg,#334155,#9d174d)", note: "Understated elegance and inner calm make your presence unforgettable." },
+            { title: "Proud Graduation — MBA", img: "l4.jpg", emoji: "🎓", grad: "linear-gradient(135deg,#b91c1c,#1e1b4b)", note: "So proud of your hard work and triumph! Even greater milestones await you." },
+            { title: "Golden Sunset by the Lake", img: "l5.jpg", emoji: "🌅", grad: "linear-gradient(135deg,#ea580c,#0284c7)", note: "Just like golden hour over the water, your warmth lights up every horizon." },
+            { title: "Sparkling Monochrome Smile", img: "l6.jpg", emoji: "✨", grad: "linear-gradient(135deg,#1e293b,#64748b)", note: "Even in black and white, your light and joyful spirit sparkle unmistakably." },
+            { title: "Radiant Traditional Grace", img: "l7.jpg", emoji: "🇪🇹", grad: "linear-gradient(135deg,#0ea5e9,#db2777)", note: "Radiant in Ethiopian cultural attire and gold—carrying heritage with unmistakable beauty." },
+            { title: "Cozy Warm Smile", img: "l8.jpg", emoji: "🌸", grad: "linear-gradient(135deg,#be123c,#f59e0b)", note: "May that warm, luminous smile that lights up the room stay with you all year long—Happy Birthday!" }
+          ],
+          wishes: [
+            "May calm peace and radiant health stay with you all year long.",
+            "May your boldest dreams blossom into reality in the best way.",
+            "May every morning greet you with a fresh reason to smile.",
+            "May warmth, respect, and loyal people walk beside you.",
+            "May your inner strength outshine every challenge you meet.",
+            "May every effort you pour your heart into bear rich fruit.",
+            "May your joyful spirit shine brightly in every season.",
+            "May the kindness you give come back to you multiplied.",
+            "May exciting new chapters and happy memories fill your days.",
+            "May your heart stay grounded in hope, courage, and gratitude.",
+            "May the people you love most celebrate every win with you.",
+            "You are deeply valued and truly one of a kind—Happy Birthday!"
+          ]
+        }
+      };
+
+      const state = {
+        lang: "am",
+        pearlMode: false,
+        friendName: DEFAULTS.friendName,
+        senderName: DEFAULTS.senderName,
+        yearTag: DEFAULTS.yearTag,
+        birthDate: DEFAULTS.birthDate,
+        vipReward: "",
+        customLetter: "",
+        wishesSeen: new Set(),
+        candlesLit: [true, true, true, true, true],
+        lanternPhase: 0,
+        autoCycle: true,
+        hoverPaused: false
+      };
+
+      function loadAllStorage() {
+        try {
+          const s = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+          state.lang = s.lang === "en" ? "en" : "am";
+          state.pearlMode = Boolean(s.pearlMode);
+          state.friendName = s.friendName || DEFAULTS.friendName;
+          state.senderName = s.senderName || DEFAULTS.senderName;
+          state.yearTag = s.yearTag || DEFAULTS.yearTag;
+          state.birthDate = s.birthDate || DEFAULTS.birthDate;
+          state.vipReward = s.vipReward || "";
+          state.customLetter = s.customLetter || "";
+        } catch (_) {}
+        const qp = new URLSearchParams(window.location.search);
+        if (qp.get("friend")) state.friendName = qp.get("friend");
+        if (qp.get("from")) state.senderName = qp.get("from");
+        if (qp.get("year")) state.yearTag = qp.get("year");
+        if (qp.get("date")) state.birthDate = qp.get("date");
+        if (qp.get("vip")) state.vipReward = qp.get("vip");
+        if (qp.get("lang") === "en" || qp.get("lang") === "am") state.lang = qp.get("lang");
+      }
+
+      function persistState() {
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify({
+            lang: state.lang, pearlMode: state.pearlMode, friendName: state.friendName,
+            senderName: state.senderName, yearTag: state.yearTag, birthDate: state.birthDate,
+            vipReward: state.vipReward, customLetter: state.customLetter
+          }));
+        } catch (_) {}
+      }
+
+      let toastTimer;
+      function showToast(msg) {
+        const el = $("toast-banner");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2700);
+      }
+
+      /* =====================================================================
+         CHAPTER 1: TWILIGHT SKY LANTERNS CANVAS
+         ===================================================================== */
+      const lanternCanvas = $("lantern-canvas");
+      const lCtx = lanternCanvas.getContext("2d");
+      let lWidth = 800, lHeight = 520;
+      const LANTERN_COUNT = 260;
+      let lanterns = [];
+      let lanternStars = [];
+      let heartPoints = [];
+      let textPoints = [];
+      let cycleTimer;
+
+      const PHASE_DURATIONS_MS = {
+        0: 11000,
+        1: 10000,
+        2: 13000,
+        3: 0
+      };
+
+      function sampleHeartPoints(w, h) {
+        const pts = [];
+        const cx = w * 0.5;
+        const cy = h * 0.39;
+        const scale = Math.min(w, h) * 0.0135;
+        for (let i = 0; i < LANTERN_COUNT; i++) {
+          const t = (i / LANTERN_COUNT) * Math.PI * 2;
+          const x = 16 * Math.pow(Math.sin(t), 3);
+          const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+          pts.push({
+            x: cx + x * scale + (Math.random() - 0.5) * 6,
+            y: cy + y * scale + (Math.random() - 0.5) * 6
+          });
+        }
+        return pts;
+      }
+
+      function sampleTextPoints(text, w, h) {
+        const off = document.createElement("canvas");
+        off.width = Math.max(300, Math.round(w));
+        off.height = Math.max(200, Math.round(h));
+        const octx = off.getContext("2d");
+        const fsize = Math.min(w * 0.135, 88);
+        octx.fillStyle = "#fff";
+        octx.font = `italic 700 ${fsize}px "Cormorant Garamond","Noto Serif Ethiopic",serif`;
+        octx.textAlign = "center";
+        octx.textBaseline = "middle";
+        octx.fillText(text, off.width * 0.5, off.height * 0.39);
+
+        const img = octx.getImageData(0, 0, off.width, off.height).data;
+        const raw = [];
+        const step = Math.max(4, Math.round(Math.min(w, h) / 72));
+        for (let y = 0; y < off.height; y += step) {
+          for (let x = 0; x < off.width; x += step) {
+            if (img[(y * off.width + x) * 4 + 3] > 140) raw.push({ x, y });
+          }
+        }
+        if (!raw.length) return sampleHeartPoints(w, h);
+        const pts = [];
+        for (let i = 0; i < LANTERN_COUNT; i++) {
+          pts.push(raw[Math.floor((i / LANTERN_COUNT) * raw.length)]);
+        }
+        return pts;
+      }
+
+      function sizeLanternCanvas() {
+        const stage = $("lantern-stage");
+        if (!stage) return;
+        const rect = stage.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        lWidth = Math.max(300, rect.width);
+        lHeight = Math.max(380, rect.height);
+        lanternCanvas.width = lWidth * dpr;
+        lanternCanvas.height = lHeight * dpr;
+        lanternCanvas.style.width = lWidth + "px";
+        lanternCanvas.style.height = lHeight + "px";
+        lCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        lanternStars = Array.from({ length: 75 }, () => ({
+          x: Math.random() * lWidth,
+          y: Math.random() * lHeight * 0.58,
+          r: Math.random() * 1.4 + 0.3,
+          p: Math.random() * Math.PI * 2
+        }));
+
+        if (!lanterns.length) {
+          lanterns = Array.from({ length: LANTERN_COUNT }, (_, i) => ({
+            x: Math.random() * lWidth,
+            y: Math.random() * lHeight * 0.85,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: -(0.35 + Math.random() * 0.72),
+            sz: 2.2 + Math.random() * 3.8,
+            wob: Math.random() * Math.PI * 2,
+            isLantern: i < 58
+          }));
+        }
+
+        heartPoints = sampleHeartPoints(lWidth, lHeight);
+        const label = state.friendName || COPY[state.lang].lanternMorphText;
+        textPoints = sampleTextPoints(label, lWidth, lHeight);
+      }
+
+      function syncCycleButton() {
+        const c = COPY[state.lang];
+        const btn = $("toggle-cycle-btn");
+        if (!btn) return;
+        btn.textContent = state.autoCycle ? c.pauseCycleBtn : c.resumeCycleBtn;
+      }
+
+      function scheduleNextPhase() {
+        clearTimeout(cycleTimer);
+        if (!state.autoCycle || state.hoverPaused) return;
+        if (document.body.classList.contains("portal-locked")) return;
+        const waitMs = PHASE_DURATIONS_MS[state.lanternPhase] || 0;
+        if (waitMs <= 0) return;
+        cycleTimer = setTimeout(() => {
+          setLanternPhase(state.lanternPhase + 1, false);
+        }, waitMs);
+      }
+
+      function setLanternPhase(phase, fromUser = false) {
+        state.lanternPhase = (phase + 4) % 4;
+        document.querySelectorAll(".phase-btn").forEach((b) => {
+          b.classList.toggle("active", parseInt(b.dataset.phase, 10) === state.lanternPhase);
+        });
+        $("sky-letter-overlay").classList.toggle("visible", state.lanternPhase === 3);
+        $("hero-lantern-cta").classList.toggle("hidden", state.lanternPhase === 3);
+
+        if (state.lanternPhase === 2) {
+          const label = state.friendName || COPY[state.lang].lanternMorphText;
+          textPoints = sampleTextPoints(label, lWidth, lHeight);
+        }
+        if (fromUser && state.lanternPhase === 3) launchFireworks(4);
+        scheduleNextPhase();
+      }
+
+      function drawMountainsAndLake(w, h) {
+        const horizon = h * 0.74;
+
+        const hGlow = lCtx.createRadialGradient(w * 0.5, horizon, 10, w * 0.5, horizon, w * 0.55);
+        hGlow.addColorStop(0, "rgba(255, 198, 112, 0.5)");
+        hGlow.addColorStop(0.45, "rgba(232, 92, 118, 0.28)");
+        hGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
+        lCtx.fillStyle = hGlow;
+        lCtx.fillRect(0, horizon - 150, w, 240);
+
+        lCtx.fillStyle = "#2b133d";
+        lCtx.beginPath();
+        lCtx.moveTo(0, horizon);
+        lCtx.quadraticCurveTo(w * 0.14, horizon - 54, w * 0.28, horizon - 18);
+        lCtx.quadraticCurveTo(w * 0.48, horizon - 62, w * 0.68, horizon - 20);
+        lCtx.quadraticCurveTo(w * 0.85, horizon - 50, w, horizon - 8);
+        lCtx.lineTo(w, horizon + 4);
+        lCtx.lineTo(0, horizon + 4);
+        lCtx.closePath();
+        lCtx.fill();
+
+        lCtx.fillStyle = "#160a24";
+        lCtx.beginPath();
+        lCtx.moveTo(0, horizon + 2);
+        lCtx.quadraticCurveTo(w * 0.22, horizon - 28, w * 0.4, horizon - 4);
+        lCtx.quadraticCurveTo(w * 0.65, horizon - 26, w * 0.86, horizon - 2);
+        lCtx.lineTo(w, horizon + 2);
+        lCtx.closePath();
+        lCtx.fill();
+
+        const lakeGrad = lCtx.createLinearGradient(0, horizon, 0, h);
+        lakeGrad.addColorStop(0, "#68264e");
+        lakeGrad.addColorStop(0.32, "#2f113c");
+        lakeGrad.addColorStop(1, "#0d061c");
+        lCtx.fillStyle = lakeGrad;
+        lCtx.fillRect(0, horizon, w, h - horizon);
+
+        lCtx.strokeStyle = "rgba(255, 206, 128, 0.22)";
+        lCtx.lineWidth = 1.2;
+        for (let i = 0; i < 14; i++) {
+          const ry = horizon + 12 + i * ((h - horizon - 18) / 14);
+          const rw = 24 + i * 10;
+          lCtx.beginPath();
+          lCtx.moveTo(w * 0.5 - rw, ry);
+          lCtx.lineTo(w * 0.5 + rw, ry);
+          lCtx.stroke();
+        }
+
+        const bx = w * 0.5;
+        const by = h * 0.885;
+        lCtx.fillStyle = "#08030f";
+        lCtx.beginPath();
+        lCtx.moveTo(bx - 52, by);
+        lCtx.quadraticCurveTo(bx, by + 20, bx + 54, by);
+        lCtx.lineTo(bx + 42, by + 13);
+        lCtx.quadraticCurveTo(bx, by + 24, bx - 40, by + 13);
+        lCtx.closePath();
+        lCtx.fill();
+        lCtx.beginPath();
+        lCtx.arc(bx - 6, by - 22, 8.5, 0, Math.PI * 2);
+        lCtx.fill();
+        lCtx.beginPath();
+        lCtx.moveTo(bx - 20, by + 2);
+        lCtx.quadraticCurveTo(bx - 16, by - 14, bx - 6, by - 14);
+        lCtx.quadraticCurveTo(bx + 6, by - 14, bx + 10, by + 2);
+        lCtx.closePath();
+        lCtx.fill();
+      }
+
+      function drawLanternScene() {
+        const w = lWidth, h = lHeight;
+        const sky = lCtx.createLinearGradient(0, 0, 0, h * 0.78);
+        sky.addColorStop(0, "#0b0829");
+        sky.addColorStop(0.36, "#24124e");
+        sky.addColorStop(0.66, "#681f62");
+        sky.addColorStop(0.86, "#c85263");
+        sky.addColorStop(1, "#f0915a");
+        lCtx.fillStyle = sky;
+        lCtx.fillRect(0, 0, w, h);
+
+        for (const s of lanternStars) {
+          s.p += 0.025;
+          lCtx.fillStyle = `rgba(255, 248, 224, ${0.35 + 0.65 * Math.sin(s.p)})`;
+          lCtx.beginPath();
+          lCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          lCtx.fill();
+        }
+
+        drawMountainsAndLake(w, h);
+
+        const horizon = h * 0.74;
+        const t = performance.now() * 0.001;
+
+        for (let i = 0; i < lanterns.length; i++) {
+          const p = lanterns[i];
+          if (state.lanternPhase === 0) {
+            p.wob += 0.02;
+            p.x += Math.sin(p.wob) * 0.25 + p.vx * 0.3;
+            p.y += p.vy;
+            if (p.y < -20) {
+              p.y = horizon - 4 + Math.random() * 14;
+              p.x = Math.random() * w;
+            }
+            if (p.x < -20) p.x = w + 20;
+            if (p.x > w + 20) p.x = -20;
+          } else if (state.lanternPhase === 1) {
+            const tgt = heartPoints[i % heartPoints.length];
+            p.x += (tgt.x - p.x) * 0.055;
+            p.y += (tgt.y - p.y) * 0.055;
+          } else if (state.lanternPhase === 2) {
+            const tgt = textPoints[i % textPoints.length];
+            p.x += (tgt.x - p.x) * 0.06;
+            p.y += (tgt.y - p.y) * 0.06;
+          } else {
+            p.x += Math.sin(t + i) * 0.14;
+            p.y += Math.cos(t + i * 0.7) * 0.1;
+          }
+
+          const flicker = 0.85 + 0.15 * Math.sin(t * 7 + i);
+          const r = state.lanternPhase === 0 ? p.sz : Math.max(2.2, p.sz * 0.78);
+
+          const g = lCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 3.4);
+          g.addColorStop(0, `rgba(255, 240, 178, ${0.9 * flicker})`);
+          g.addColorStop(0.35, `rgba(255, 168, 56, ${0.55 * flicker})`);
+          g.addColorStop(1, "rgba(255, 110, 24, 0)");
+          lCtx.fillStyle = g;
+          lCtx.beginPath();
+          lCtx.arc(p.x, p.y, r * 3.4, 0, Math.PI * 2);
+          lCtx.fill();
+
+          lCtx.fillStyle = "#fff6cc";
+          if (state.lanternPhase === 0 && p.isLantern) {
+            lCtx.fillRect(p.x - r * 0.55, p.y - r * 0.8, r * 1.1, r * 1.45);
+          } else {
+            lCtx.beginPath();
+            lCtx.arc(p.x, p.y, r * 0.72, 0, Math.PI * 2);
+            lCtx.fill();
+          }
+
+          if (state.lanternPhase === 0 && p.isLantern && p.y > horizon - 140 && p.y < horizon) {
+            const refY = horizon + (horizon - p.y) * 0.42;
+            if (refY < h - 8) {
+              lCtx.fillStyle = `rgba(255, 188, 86, ${0.14 * flicker})`;
+              lCtx.fillRect(p.x - r * 0.9, refY, r * 1.8, 2.2);
+            }
+          }
+        }
+
+        requestAnimationFrame(drawLanternScene);
+      }
+
+      /* =====================================================================
+         GLOBAL SKY & CELEBRATION FIREWORKS
+         ===================================================================== */
+      const skyCanvas = $("sky-canvas");
+      const sCtx = skyCanvas.getContext("2d");
+      const fxCanvas = $("fx-canvas");
+      const fCtx = fxCanvas.getContext("2d");
+      let stars = [], particles = [], scrollOffset = 0;
+
+      function sizeGlobalCanvases() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth, h = window.innerHeight;
+        [skyCanvas, fxCanvas].forEach((c) => {
+          c.width = w * dpr; c.height = h * dpr;
+          c.style.width = w + "px"; c.style.height = h + "px";
+          c.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
+        });
+        stars = Array.from({ length: w < 640 ? 75 : 130 }, () => ({
+          x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.5 + 0.35,
+          p: Math.random() * Math.PI * 2, spd: Math.random() * 0.02 + 0.007, par: Math.random() * 0.38 + 0.08
+        }));
+      }
+
+      function launchFireworks(bursts = 7) {
+        const palette = ["#fff2be", "#e6be5a", "#ff9eb5", "#c4b5fd", "#7dd3fc", "#fda4af"];
+        const w = window.innerWidth, h = window.innerHeight;
+        for (let b = 0; b < bursts; b++) {
+          const cx = w * (0.14 + Math.random() * 0.72);
+          const cy = h * (0.14 + Math.random() * 0.44);
+          const confettiMode = b % 2 === 1;
+          const total = confettiMode ? 36 : 44;
+          for (let i = 0; i < total; i++) {
+            const ang = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.28;
+            const spd = confettiMode ? 2.4 + Math.random() * 5 : 1.9 + Math.random() * 4.5;
+            particles.push({
+              x: cx, y: cy,
+              vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - (confettiMode ? 1.8 : 0.4),
+              col: palette[(i + b) % palette.length],
+              sz: confettiMode ? 5 + Math.random() * 4 : 2 + Math.random() * 2.4,
+              life: 1, fade: confettiMode ? 0.0085 + Math.random() * 0.005 : 0.013 + Math.random() * 0.01,
+              grav: confettiMode ? 0.095 : 0.045,
+              ang: Math.random() * Math.PI, spin: (Math.random() - 0.5) * 0.2,
+              confettiMode
+            });
+          }
+        }
+      }
+
+      function renderGlobalCanvas() {
+        const w = window.innerWidth, h = window.innerHeight;
+        const isPearl = state.pearlMode;
+        sCtx.clearRect(0, 0, w, h);
+
+        for (const st of stars) {
+          st.p += st.spd;
+          const alpha = (0.35 + 0.65 * Math.sin(st.p)) * (isPearl ? 0.34 : 0.85);
+          const py = ((st.y - scrollOffset * st.par) % h + h) % h;
+          sCtx.fillStyle = isPearl ? `rgba(154,98,28,${alpha})` : `rgba(255,250,235,${alpha})`;
+          sCtx.beginPath(); sCtx.arc(st.x, py, st.r, 0, Math.PI * 2); sCtx.fill();
+        }
+
+        fCtx.clearRect(0, 0, w, h);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx; p.y += p.vy; p.vy += p.grav; p.vx *= 0.985;
+          p.life -= p.fade; p.ang += p.spin;
+          if (p.life <= 0) { particles.splice(i, 1); continue; }
+          fCtx.save();
+          fCtx.globalAlpha = Math.max(0, p.life);
+          fCtx.translate(p.x, p.y); fCtx.rotate(p.ang);
+          fCtx.fillStyle = p.col;
+          if (p.confettiMode) fCtx.fillRect(-p.sz / 2, -p.sz / 3, p.sz, p.sz * 0.6);
+          else { fCtx.beginPath(); fCtx.arc(0, 0, p.sz, 0, Math.PI * 2); fCtx.fill(); }
+          fCtx.restore();
+        }
+        requestAnimationFrame(renderGlobalCanvas);
+      }
+
+      window.addEventListener("scroll", () => { scrollOffset = window.scrollY || 0; }, { passive: true });
+      window.addEventListener("resize", () => { sizeGlobalCanvases(); sizeLanternCanvas(); });
+
+      /* =====================================================================
+         OFFLINE WEB AUDIO BIRTHDAY MUSIC STUDIO (NO EXTERNAL FILES NEEDED)
+         ===================================================================== */
+      const MUSIC_TRACKS = [
+        { title: "1. Happy Birthday Classic (Piano & Chimes)", tempo: 118, wave: "triangle", notes: [[392,0.5],[392,0.5],[440,1],[392,1],[523.25,1],[493.88,2],[392,0.5],[392,0.5],[440,1],[392,1],[587.33,1],[523.25,2],[392,0.5],[392,0.5],[783.99,1],[659.25,1],[523.25,1],[493.88,1],[440,2],[698.46,0.5],[698.46,0.5],[659.25,1],[523.25,1],[587.33,1],[523.25,2.5]] },
+        { title: "2. ርሑስ ባዓል ልደት — Kirar Pentatonic Glow", tempo: 112, wave: "sine", notes: [[523.25,0.75],[587.33,0.75],[659.25,1],[783.99,1],[659.25,0.75],[587.33,0.75],[523.25,1.5],[659.25,0.75],[783.99,0.75],[880,1],[783.99,1],[659.25,1.5],[587.33,0.75],[659.25,0.75],[523.25,2]] },
+        { title: "3. Golden Waltz Birthday Box", tempo: 126, wave: "sine", notes: [[523.25,1],[659.25,1],[783.99,1],[1046.5,1.5],[783.99,0.5],[659.25,1],[587.33,1],[698.46,1],[880,1.5],[698.46,0.5],[659.25,2]] },
+        { title: "4. Velvet Evening Harp Tribute", tempo: 98, wave: "triangle", notes: [[440,1],[523.25,1],[659.25,1],[783.99,1.5],[659.25,0.5],[587.33,1],[523.25,1],[493.88,1],[523.25,2.5]] }
+      ];
+
+      let audioCtx = null;
+      let masterGain = null;
+      let noteTimer = null;
+      let isPlaying = false;
+      let songIdx = 0;
+      let noteCursor = 0;
+
+      const selector = $("song-selector");
+      MUSIC_TRACKS.forEach((tr, i) => {
+        const opt = document.createElement("option");
+        opt.value = String(i);
+        opt.textContent = tr.title;
+        selector.appendChild(opt);
+      });
+
+      function syncStudioUI() {
+        selector.value = String(songIdx);
+        $("toggle-song-btn").textContent = isPlaying ? "⏸" : "▶";
+        $("eq-meter").classList.toggle("active", isPlaying);
+      }
+
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new Ctx();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = (parseInt($("song-volume").value, 10) || 65) / 100 * 0.35;
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+
+      function playTone(freq, beats, tempo, wave) {
+        if (!audioCtx || !masterGain || !isPlaying) return;
+        const dur = (60 / tempo) * beats;
+        const now = audioCtx.currentTime;
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = wave;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.85, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + Math.max(0.08, dur * 0.94));
+
+        osc.connect(gain);
+        gain.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      }
+
+      function scheduleNextNote() {
+        clearTimeout(noteTimer);
+        if (!isPlaying) return;
+        const track = MUSIC_TRACKS[songIdx];
+        const [freq, beats] = track.notes[noteCursor % track.notes.length];
+        playTone(freq, beats, track.tempo, track.wave);
+        noteCursor = (noteCursor + 1) % track.notes.length;
+        const delayMs = (60 / track.tempo) * beats * 1000;
+        noteTimer = setTimeout(scheduleNextNote, delayMs);
+      }
+
+      function startStudio() {
+        ensureAudioContext();
+        isPlaying = true;
+        syncStudioUI();
+        scheduleNextNote();
+      }
+
+      function pauseStudio() {
+        isPlaying = false;
+        clearTimeout(noteTimer);
+        syncStudioUI();
+      }
+
+      function switchTrack(idx, autoPlay = isPlaying) {
+        songIdx = (idx + MUSIC_TRACKS.length) % MUSIC_TRACKS.length;
+        noteCursor = 0;
+        syncStudioUI();
+        if (autoPlay) {
+          startStudio();
+        } else {
+          clearTimeout(noteTimer);
+        }
+      }
+
+      /* =====================================================================
+         CHAPTER 2: INTERACTIVE 3D WISH CAKE
+         ===================================================================== */
+      function renderCandles() {
+        const row = $("candles-row");
+        row.innerHTML = "";
+        state.candlesLit.forEach((lit, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "candle-btn" + (lit ? "" : " out");
+          btn.innerHTML = `<span class="flame"></span><span class="candle-body"></span>`;
+          btn.addEventListener("click", () => {
+            if (!state.candlesLit[idx]) return;
+            state.candlesLit[idx] = false;
+            btn.classList.add("out");
+            const s = document.createElement("span"); s.className = "smoke-puff"; btn.appendChild(s);
+            setTimeout(() => s.remove(), 1500);
+            updateCakeCaption();
+            if (state.candlesLit.every((v) => !v)) {
+              launchFireworks(8);
+              showToast(COPY[state.lang].allOutMsg);
+            }
+          });
+          row.appendChild(btn);
+        });
+        updateCakeCaption();
+      }
+
+      function updateCakeCaption() {
+        const n = state.candlesLit.filter(Boolean).length;
+        $("cake-caption").textContent = n === 0 ? COPY[state.lang].allOutMsg : COPY[state.lang].litCount(n);
+      }
+
+      /* =====================================================================
+         CHAPTER 3: 8-CARD 3D FLIP POLAROID GALLERY
+         ===================================================================== */
+      function renderPolaroidGallery() {
+        const c = COPY[state.lang];
+        const wrap = $("polaroids-container");
+        wrap.innerHTML = "";
+        c.memories.forEach((item, idx) => {
+          const sceneEl = document.createElement("div");
+          sceneEl.className = "flip-scene";
+          const mediaHtml = item.img ? `<img src="${item.img}" alt="${item.title}" />` : `<span>${item.emoji}</span>`;
+          sceneEl.innerHTML = `
+            <div class="flip-card">
+              <div class="flip-face">
+                <div class="flip-art" style="background:${item.grad};">${mediaHtml}</div>
+                <div class="serif" style="font-weight:700;font-size:1.02rem;margin-bottom:0.25rem;">${idx + 1}. ${item.title}</div>
+                <div style="margin-top:auto;display:flex;align-items:center;justify-content:flex-end;font-size:0.76rem;opacity:0.78;">
+                  <span>${c.flipPrompt} ↻</span>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div style="font-size:1.85rem;">${item.emoji}</div>
+                <div class="serif shimmer-gold" style="font-weight:700;font-size:1.06rem;">${item.title}</div>
+                <p>${item.note}</p>
+                <span style="font-size:0.76rem;opacity:0.78;">${c.flipReturn} ↺</span>
+              </div>
+            </div>
+          `;
+          const card = sceneEl.querySelector(".flip-card");
+          card.addEventListener("click", () => card.classList.toggle("is-flipped"));
+          wrap.appendChild(sceneEl);
+        });
+      }
+
+      /* =====================================================================
+         CHAPTER 4: WAX-SEALED ENVELOPE & TYPEWRITER LETTER
+         ===================================================================== */
+      let writerTimer;
+      function runTypewriter() {
+        const c = COPY[state.lang];
+        const text = state.customLetter.trim() || c.defaultLetter(
+          state.friendName || c.heroFriend,
+          state.senderName || c.defaultSender
+        );
+        const out = $("typewriter-copy");
+        clearInterval(writerTimer);
+        out.textContent = "";
+        const caret = document.createElement("span");
+        caret.className = "caret-blink";
+        out.appendChild(caret);
+        let pos = 0;
+        writerTimer = setInterval(() => {
+          if (pos < text.length) caret.before(document.createTextNode(text[pos++]));
+          else { clearInterval(writerTimer); caret.remove(); }
+        }, 22);
+      }
+
+      /* =====================================================================
+         CHAPTER 5: CRYSTAL JAR OF 12 WISHES
+         ===================================================================== */
+      function renderWishJar() {
+        const vessel = $("jar-vessel");
+        vessel.innerHTML = "";
+        for (let i = 0; i < 12; i++) {
+          const orb = document.createElement("span");
+          orb.className = "wish-orb" + (state.wishesSeen.has(i) ? " lit-wish" : "");
+          orb.style.left = 18 + (i % 4) * 38 + Math.random() * 10 + "px";
+          orb.style.top = 34 + Math.floor(i / 4) * 52 + Math.random() * 14 + "px";
+          orb.style.animationDelay = -i * 0.35 + "s";
+          vessel.appendChild(orb);
+        }
+        $("wishes-counter").textContent = COPY[state.lang].wishCount(state.wishesSeen.size);
+      }
+
+      function pullWish() {
+        const jar = $("crystal-jar");
+        jar.classList.remove("wobble"); void jar.offsetWidth; jar.classList.add("wobble");
+        const c = COPY[state.lang];
+        const unseen = [];
+        for (let i = 0; i < c.wishes.length; i++) if (!state.wishesSeen.has(i)) unseen.push(i);
+        const idx = unseen.length ? unseen[Math.floor(Math.random() * unseen.length)] : Math.floor(Math.random() * c.wishes.length);
+        state.wishesSeen.add(idx);
+        renderWishJar();
+        $("wish-dialog-badge").textContent = `${idx + 1} / 12`;
+        $("wish-dialog-msg").textContent = c.wishes[idx];
+        $("wish-dialog").classList.add("open");
+        launchFireworks(2);
+      }
+
+      /* =====================================================================
+         CHAPTER 6: GOLDEN SCRATCH-TO-REVEAL VIP GIFT CARD
+         ===================================================================== */
+      const foilCanvas = $("foil-canvas");
+      const foilCtx = foilCanvas.getContext("2d");
+      let isScratching = false, isFoilRevealed = false, scratchSteps = 0;
+
+      function paintGoldenFoil() {
+        const rect = foilCanvas.parentElement.getBoundingClientRect();
+        const w = Math.max(280, Math.round(rect.width));
+        const h = Math.max(180, Math.round(rect.height));
+        foilCanvas.width = w; foilCanvas.height = h;
+        foilCanvas.classList.remove("revealed");
+        isFoilRevealed = false;
+        foilCtx.globalCompositeOperation = "source-over";
+        const grad = foilCtx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, "#d4af37"); grad.addColorStop(0.35, "#fff3c4");
+        grad.addColorStop(0.68, "#b68623"); grad.addColorStop(1, "#ffe6a3");
+        foilCtx.fillStyle = grad; foilCtx.fillRect(0, 0, w, h);
+        foilCtx.fillStyle = "#361e07";
+        foilCtx.font = `700 ${Math.max(15, Math.round(w * 0.046))}px "Noto Sans Ethiopic","Plus Jakarta Sans",sans-serif`;
+        foilCtx.textAlign = "center"; foilCtx.textBaseline = "middle";
+        foilCtx.fillText(COPY[state.lang].scratchPrompt, w / 2, h / 2);
+      }
+
+      function eraseFoilAt(clientX, clientY) {
+        if (isFoilRevealed) return;
+        const rect = foilCanvas.getBoundingClientRect();
+        const x = ((clientX - rect.left) / rect.width) * foilCanvas.width;
+        const y = ((clientY - rect.top) / rect.height) * foilCanvas.height;
+        foilCtx.globalCompositeOperation = "destination-out";
+        foilCtx.beginPath(); foilCtx.arc(x, y, 28, 0, Math.PI * 2); foilCtx.fill();
+        if (++scratchSteps % 8 === 0) {
+          const px = foilCtx.getImageData(0, 0, foilCanvas.width, foilCanvas.height).data;
+          let cleared = 0;
+          for (let i = 3; i < px.length; i += 16) if (px[i] < 100) cleared++;
+          if (cleared / (px.length / 16) > 0.48) unveilVipCard();
+        }
+      }
+
+      function unveilVipCard() {
+        if (isFoilRevealed) return;
+        isFoilRevealed = true; foilCanvas.classList.add("revealed"); launchFireworks(7);
+      }
+
+      /* =====================================================================
+         RENDER UI & SAFE EVENT BINDINGS
+         ===================================================================== */
+      function applyUI() {
+        const c = COPY[state.lang];
+        const friend = state.friendName || c.heroFriend;
+        const sender = state.senderName || c.defaultSender;
+        const vip = state.vipReward || c.defaultVip;
+
+        document.documentElement.lang = state.lang;
+        document.body.classList.toggle("theme-pearl", state.pearlMode);
+        $("theme-btn").textContent = state.pearlMode ? "🌙" : "☀️";
+        $("lang-btn").textContent = state.lang === "am" ? "EN" : "አማ";
+
+        $("header-brand").textContent = c.hdrTitle;
+        $("portal-pill").textContent = c.portalPill;
+        $("portal-title").textContent = c.portalTitle;
+        $("portal-desc").textContent = c.portalDesc;
+        $("open-box-btn").textContent = c.openBtn;
+
+        $("ch1-pill").textContent = c.s1Tag;
+        $("ch1-title").textContent = c.s1Title;
+        $("ch1-sub").textContent = c.s1Desc;
+        $("lantern-headline").textContent = state.friendName || c.lanternHeadline;
+        $("ph-btn-0").textContent = c.phaseLabels[0];
+        $("ph-btn-1").textContent = c.phaseLabels[1];
+        $("ph-btn-2").textContent = c.phaseLabels[2];
+        $("ph-btn-3").textContent = c.phaseLabels[3];
+        $("hero-lantern-label").textContent = c.lanternBtnLabel;
+        $("next-phase-btn").textContent = c.nextPhaseBtn;
+        syncCycleButton();
+        $("burst-now-btn").textContent = c.burstBtn;
+        $("parch-to").textContent = c.parchTo;
+        $("parch-title").textContent = state.friendName || c.parchTitle;
+        $("parch-body").textContent = c.parchBody;
+        $("parch-sign").textContent = `${c.parchSign} (${sender})`;
+        $("close-sky-letter-btn").textContent = c.parchClose;
+
+        $("ch2-pill").textContent = c.s2Tag; $("ch2-title").textContent = c.s2Title; $("ch2-sub").textContent = c.s2Desc;
+        $("extinguish-all-btn").textContent = c.blowAll; $("relight-all-btn").textContent = c.relight;
+        updateCakeCaption();
+
+        $("ch3-pill").textContent = c.s3Tag; $("ch3-title").textContent = c.s3Title; $("ch3-sub").textContent = c.s3Desc;
+        renderPolaroidGallery();
+
+        $("ch4-pill").textContent = c.s4Tag; $("ch4-title").textContent = c.s4Title; $("ch4-sub").textContent = c.s4Desc;
+        $("replay-typewriter-btn").textContent = c.replayBtn;
+
+        $("ch5-pill").textContent = c.s5Tag; $("ch5-title").textContent = c.s5Title; $("ch5-sub").textContent = c.s5Desc;
+        $("draw-wish-btn").textContent = c.drawWish;
+        $("wishes-counter").textContent = c.wishCount(state.wishesSeen.size);
+        $("close-wish-dialog").textContent = c.wishClose;
+
+        $("ch6-pill").textContent = c.s6Tag; $("ch6-title").textContent = c.s6Title; $("ch6-sub").textContent = c.s6Desc;
+        $("vip-recipient").textContent = `${c.vipForPrefix}${friend}`;
+        $("vip-prize-text").textContent = vip;
+        $("vip-pass-code").textContent = `VIP-FOREVER-${state.yearTag}`;
+        $("instant-vip-btn").textContent = c.revealVip;
+        $("refoil-vip-btn").textContent = c.resetVip;
+
+        document.querySelectorAll(".ch-nav .ch-lbl").forEach((lbl, idx) => { lbl.textContent = c.navLabels[idx] || ""; });
+
+        $("edit-dialog-title").textContent = c.editTitle;
+        $("l-friend").textContent = c.lblFriend; $("l-sender").textContent = c.lblSender;
+        $("l-year").textContent = c.lblYear; $("l-date").textContent = c.lblDate;
+        $("l-vip").textContent = c.lblVip; $("l-note").textContent = c.lblLetter;
+        $("reset-form-btn").textContent = c.resetEdit; $("save-form-btn").textContent = c.saveEdit;
+
+        textPoints = sampleTextPoints(state.friendName || c.lanternMorphText, lWidth, lHeight);
+        if (!isFoilRevealed) paintGoldenFoil();
+      }
+
+      function openGiftPortal() {
+        const portal = $("gift-portal");
+        if (portal.classList.contains("unfolding")) return;
+        portal.classList.add("unfolding");
+        startStudio();
+        launchFireworks(8);
+        setTimeout(() => {
+          portal.classList.add("dismissed");
+          document.body.classList.remove("portal-locked");
+          sizeLanternCanvas();
+          paintGoldenFoil();
+          scheduleNextPhase();
+        }, 780);
+      }
+
+      $("open-box-btn").addEventListener("click", openGiftPortal);
+      $("closed-box-trigger").addEventListener("click", openGiftPortal);
+
+      const lanternStage = $("lantern-stage");
+      lanternStage.addEventListener("pointerenter", () => {
+        state.hoverPaused = true;
+        clearTimeout(cycleTimer);
+      });
+      lanternStage.addEventListener("pointerleave", () => {
+        state.hoverPaused = false;
+        scheduleNextPhase();
+      });
+
+      $("toggle-cycle-btn").addEventListener("click", () => {
+        state.autoCycle = !state.autoCycle;
+        syncCycleButton();
+        if (state.autoCycle) scheduleNextPhase();
+        else clearTimeout(cycleTimer);
+      });
+
+      document.querySelectorAll(".phase-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setLanternPhase(parseInt(btn.dataset.phase, 10), true);
+        });
+      });
+
+      $("hero-lantern-cta").addEventListener("click", (e) => {
+        e.stopPropagation();
+        setLanternPhase(3, true);
+      });
+
+      $("close-sky-letter-btn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        setLanternPhase(0, true);
+      });
+
+      $("next-phase-btn").addEventListener("click", () => {
+        setLanternPhase(state.lanternPhase + 1, true);
+      });
+
+      $("theme-btn").addEventListener("click", () => { state.pearlMode = !state.pearlMode; persistState(); applyUI(); });
+      $("lang-btn").addEventListener("click", () => {
+        state.lang = state.lang === "am" ? "en" : "am"; persistState(); applyUI();
+        if ($("letter-sheet").classList.contains("opened")) runTypewriter();
+      });
+
+      $("share-link-btn").addEventListener("click", async () => {
+        const c = COPY[state.lang];
+        const url = new URL(window.location.href.split("#")[0].split("?")[0]);
+        url.searchParams.set("friend", state.friendName || c.heroFriend);
+        url.searchParams.set("from", state.senderName || c.defaultSender);
+        url.searchParams.set("year", state.yearTag);
+        url.searchParams.set("date", state.birthDate);
+        url.searchParams.set("lang", state.lang);
+        if (state.vipReward) url.searchParams.set("vip", state.vipReward);
+        const link = url.toString();
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = link;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        } catch (_) {}
+        showToast(c.copiedToast);
+      });
+
+      $("burst-now-btn").addEventListener("click", () => launchFireworks(8));
+      $("extinguish-all-btn").addEventListener("click", () => {
+        const btns = Array.from(document.querySelectorAll(".candle-btn"));
+        let any = false;
+        state.candlesLit.forEach((lit, i) => {
+          if (lit) {
+            state.candlesLit[i] = false; btns[i].classList.add("out");
+            const s = document.createElement("span"); s.className = "smoke-puff"; btns[i].appendChild(s);
+            setTimeout(() => s.remove(), 1500); any = true;
+          }
+        });
+        updateCakeCaption();
+        if (any) { launchFireworks(8); showToast(COPY[state.lang].allOutMsg); }
+      });
+      $("relight-all-btn").addEventListener("click", () => { state.candlesLit = [true, true, true, true, true]; renderCandles(); });
+
+      $("seal-envelope").addEventListener("click", () => {
+        if (!$("seal-envelope").classList.contains("opened")) {
+          $("seal-envelope").classList.add("opened");
+          $("letter-sheet").classList.add("opened");
+          runTypewriter(); launchFireworks(4);
+        }
+      });
+      $("replay-typewriter-btn").addEventListener("click", runTypewriter);
+
+      $("draw-wish-btn").addEventListener("click", pullWish);
+      $("crystal-jar").addEventListener("click", pullWish);
+      $("close-wish-dialog").addEventListener("click", () => $("wish-dialog").classList.remove("open"));
+      $("wish-dialog").addEventListener("click", (e) => { if (e.target === $("wish-dialog")) $("wish-dialog").classList.remove("open"); });
+
+      foilCanvas.addEventListener("pointerdown", (e) => { isScratching = true; foilCanvas.setPointerCapture(e.pointerId); eraseFoilAt(e.clientX, e.clientY); });
+      foilCanvas.addEventListener("pointermove", (e) => { if (isScratching) eraseFoilAt(e.clientX, e.clientY); });
+      window.addEventListener("pointerup", () => { isScratching = false; });
+      $("instant-vip-btn").addEventListener("click", unveilVipCard);
+      $("refoil-vip-btn").addEventListener("click", paintGoldenFoil);
+
+      $("toggle-song-btn").addEventListener("click", () => (isPlaying ? pauseStudio() : startStudio()));
+      $("prev-song-btn").addEventListener("click", () => switchTrack(songIdx - 1));
+      $("next-song-btn").addEventListener("click", () => switchTrack(songIdx + 1));
+      selector.addEventListener("change", (e) => switchTrack(parseInt(e.target.value, 10) || 0, true));
+      $("song-volume").addEventListener("input", (e) => {
+        const vol = parseInt(e.target.value, 10) || 0;
+        if (masterGain && audioCtx) {
+          masterGain.gain.setValueAtTime((vol / 100) * 0.35, audioCtx.currentTime);
+        }
+      });
+
+      document.querySelectorAll(".ch-nav").forEach((btn) => {
+        btn.addEventListener("click", () => $(btn.dataset.sec).scrollIntoView({ behavior: "smooth" }));
+      });
+      const secObserver = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            document.querySelectorAll(".ch-nav").forEach((b) => b.classList.toggle("current", b.dataset.sec === en.target.id));
+          }
+        });
+      }, { threshold: 0.35 });
+      document.querySelectorAll("section.chapter-sec").forEach((sec) => secObserver.observe(sec));
+
+      $("close-edit-dialog").addEventListener("click", () => $("edit-dialog").classList.remove("open"));
+      $("edit-dialog").addEventListener("click", (e) => { if (e.target === $("edit-dialog")) $("edit-dialog").classList.remove("open"); });
+
+      $("edit-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.friendName = $("f-friend").value.trim() || DEFAULTS.friendName;
+        state.senderName = $("f-sender").value.trim() || DEFAULTS.senderName;
+        state.yearTag = $("f-year").value.trim() || DEFAULTS.yearTag;
+        state.birthDate = $("f-date").value.trim() || DEFAULTS.birthDate;
+        state.vipReward = $("f-vip").value.trim();
+        state.customLetter = $("f-note").value.trim();
+        persistState(); applyUI();
+        if ($("letter-sheet").classList.contains("opened")) runTypewriter();
+        $("edit-dialog").classList.remove("open");
+        showToast(COPY[state.lang].savedToast);
+      });
+
+      $("reset-form-btn").addEventListener("click", () => {
+        state.friendName = DEFAULTS.friendName;
+        state.senderName = DEFAULTS.senderName;
+        state.yearTag = DEFAULTS.yearTag;
+        state.birthDate = DEFAULTS.birthDate;
+        state.vipReward = "";
+        state.customLetter = "";
+        persistState(); applyUI();
+        $("edit-dialog").classList.remove("open");
+        showToast(COPY[state.lang].savedToast);
+      });
+
+      loadAllStorage();
+      sizeGlobalCanvases();
+      sizeLanternCanvas();
+      renderCandles();
+      renderWishJar();
+      applyUI();
+      syncStudioUI();
+      renderGlobalCanvas();
+      drawLanternScene();
+    })();
+  </script>
+</body>
+</html>
